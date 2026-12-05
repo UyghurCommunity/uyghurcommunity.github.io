@@ -18,3 +18,12 @@ for (const [, id] of app.matchAll(/\$\('([^']+)'\)/g)) if (!ids.includes(id)) th
 const css = await readFile(resolve(root, 'assets/style.css'), 'utf8');
 if ((css.match(/\{/g) || []).length !== (css.match(/\}/g) || []).length) throw new Error('Unbalanced CSS blocks.');
 console.log(`Catalog valid: ${catalog.projects.length} projects; HTML assets, fragments, controls and CSS checked.`);
+const { validatePackages } = await import('../src/showcase.js');
+const packages = JSON.parse(await readFile(resolve(root, 'packages.json'), 'utf8'));
+const packageErrors = validatePackages(packages);
+if (packageErrors.length) throw new Error(packageErrors.join('\n'));
+for (const sheet of ['assets/showcase.css', 'assets/motion.css']) {
+  const text = await readFile(resolve(root, sheet), 'utf8');
+  if ((text.match(/\{/g) || []).length !== (text.match(/\}/g) || []).length) throw new Error(`Unbalanced CSS blocks in ${sheet}.`);
+}
+console.log(`packages.json valid: ${packages.packages.length} packages; showcase and motion CSS checked.`);

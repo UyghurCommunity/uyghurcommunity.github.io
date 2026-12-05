@@ -1,30 +1,30 @@
-import { buildInstallCommand, buildSearchURL, filterProjects, installablePackages, isWebURL, validateCatalog } from './catalog.js';
+import { buildSearchURL, filterProjects, installablePackages, isWebURL, validateCatalog } from './catalog.js';
 const $ = (id) => document.getElementById(id);
 const messages = {
   ug: {
     skip: 'مەزمۇنغا ئاتلاش', brandTag: 'مىراستىن ئىلھام. ھەممە ئادەمگە ئوچۇق.', navigation: 'ئاساسىي تىزىملىك', projectsNav: 'تۈرلەر', apiNav: 'API نى سىناش', contributeNav: 'تۆھپە قوشۇش',
     eyebrow: 'ئورتاق تىل. ئوچۇق كەلگۈسى.', heroLine1: 'ئۇيغۇرچە ئىجاد،', heroLine2: 'ھەممە ئادەم ئۈچۈن.', heroDescription: 'نەقىشتىن كودقا، بىر ھەرپتىن يېڭى بىر قورالغىچە. ئۇيغۇرچە تور تەجرىبىلىرىنى بىرلىكتە ياساش، ئۆگىنىش ۋە ئورتاقلىشىش ئۈچۈن ئوچۇق مەيدان.', browseProjects: 'تۈرلەرنى كۆرۈڭ', joinBuilding: 'بىرلىكتە ياسايلى', heroCaption: 'مەدەنىيەت، تىل ۋە ئىجاد بىر يەردە.',
     artLabel: 'كەشتە نەقىشىدىن ئىلھاملانغان رەقەملىك سەنئەت', loomLabel: 'كەشتە × كود', loomSide: 'بىرلىكتە توقۇيمىز.', loomBottom: 'ھەر بىر يىپ، بىر يېڭى باشلىنىش.', factProjects: 'ئوچۇق تۈر', factPackages: 'نەشر بوغچىسى', factLanguages: 'ئىككى تىللىق قوللانما',
-    projectsEyebrow: '01 / قۇرۇشقا تەييار', projectsHeading: 'بىر ئىدىيە. كۆپ يول.', projectsIntro: 'ئۆز تۈرىڭىزگە قوشۇڭ، ئۆزگەرتىڭ ياكى بىر يېڭى ئىدىيە بىلەن تۆھپە قوشۇڭ.', filterLabel: 'تۈر بويىچە سۈزۈش', searchPlaceholder: 'تۈر، قورال ياكى تېما ئىزدەڭ…', searchLabel: 'تۈر ئىزدەش', catalogLoading: 'تۈرلەر يۈكلىنىۋاتىدۇ…', noResults: 'ماس كېلىدىغان تۈر تېپىلمىدى.', clearFilters: 'سۈزگۈچلەرنى تازىلاش ↺',
-    installEyebrow: '02 / ئۆز تۈرىڭىزگە', installHeading: 'بىر بۇيرۇق بىلەن باشلاڭ.', installDescription: 'npm دىن بىۋاسىتە قاچىلاڭ. ھەر بىر بوغچىنىڭ ئۆزىگە خاس قوللانمىسى ۋە مىساللىرى بار.', choosePackage: 'بوغچىنى تاللاڭ', copyLabel: 'قاچىلاش بۇيرۇقىنى كۆچۈرۈش', registryPending: 'npm registry دا ئېلان قىلىش تېخى تاماملانمىدى؛ بۇ بۇيرۇق GitHub نەشر ئارخىپىنى ئىشلىتىدۇ.',
-    apiEyebrow: '03 / جاۋابنى شۇ يەردە كۆرۈڭ', apiHeading: 'لۇغەت API نى سىناڭ.', apiIntro: 'كىچىك، ئەسلىدىن يېزىلغان لايىھە سۆزلۈك. تولۇق ياكى مۇتەخەسسىس تەكشۈرگەن لۇغەت ئەمەس.', draftBadge: 'لايىھە سانلىق مەلۇمات', dictionaryLabel: 'ئۇيغۇرچە ياكى لاتىنچە سۆز كىرگۈزۈڭ', dictionarySearch: 'ئىزدەش ←', apiPrivacy: 'سوئالىڭىز مۇشۇ ئىزدەشنى بېسىشتا ئاممىۋى Lughet API غا ئەۋەتىلىدۇ.', dictionaryReady: 'تەييار. بىر سۆزنى سىناپ بېقىڭ.', offlineDictionary: 'تورسىز لۇغەت مىسالىنى ئېچىش ↗',
+    packagesNav: 'npm بوغچىلىرى', playgroundNav: 'جانلىق سىناش', browsePackages: 'بوغچىلارنى كۆرۈڭ', tryLive: 'جانلىق سىناپ بېقىڭ', heroWordLabel: 'ئۇيغۇرچە قوشۇمچىلارنىڭ جانلىق مىسالى', packagesEyebrow: '01 / npm', packagesHeading1: 'بىر بۇيرۇق.', packagesHeading2: 'ئۇيغۇرچىغا تەييار قوراللار.', packagesIntro: 'ھەر بىر بوغچا npm دا @uyghurcommunity ئاستىدا. بىرنى تاللاڭ: نېمە قىلىدىغانلىقى، قاچىلاش بۇيرۇقى ۋە ئىجرا قىلىپ تەكشۈرۈلگەن مىسالى شۇ يەردە.', packagesFilter: 'بوغچىلارنى سۈزۈش', packagesLoading: 'بوغچىلار يۈكلىنىۋاتىدۇ…', playgroundEyebrow: '02 / جانلىق سىناش', playgroundHeading1: 'يېزىڭ.', playgroundHeading2: 'قائىدىلەر ئىشلىسۇن.', playgroundIntro: 'بۇ يەردىكى ھەممە نەتىجىنى grammar ۋە intl بوغچىلىرى توركۆرگۈڭىزدە ھېسابلايدۇ. ھېچنەرسە مۇلازىمېتىرغا ئەۋەتىلمەيدۇ.', playgroundTabs: 'جانلىق سىناش', grammarTab: 'سۆز شەكىللىرى', intlTab: 'ئۇچۇر قېلىپى', nounLabel: 'بىر ئىسىم يېزىڭ', harmonyLegend: 'سوزۇق تاۋۇش ماسلىشىشى', harmonyAuto: 'ئاپتوماتىك', harmonyBack: 'ئارقا', harmonyFront: 'ئالدى', presetsLabel: 'مىساللار', templateLabel: 'ئۇچۇر قېلىپى (ICU)', valuesLabel: 'قىممەتلەر', outputLabel: 'نەتىجە',
+    projectsEyebrow: '03 / قۇرۇشقا تەييار', projectsHeading: 'بىر ئىدىيە. كۆپ يول.', projectsIntro: 'ئۆز تۈرىڭىزگە قوشۇڭ، ئۆزگەرتىڭ ياكى بىر يېڭى ئىدىيە بىلەن تۆھپە قوشۇڭ.', filterLabel: 'تۈر بويىچە سۈزۈش', searchPlaceholder: 'تۈر، قورال ياكى تېما ئىزدەڭ…', searchLabel: 'تۈر ئىزدەش', catalogLoading: 'تۈرلەر يۈكلىنىۋاتىدۇ…', noResults: 'ماس كېلىدىغان تۈر تېپىلمىدى.', clearFilters: 'سۈزگۈچلەرنى تازىلاش ↺',
+    apiEyebrow: '04 / جاۋابنى شۇ يەردە كۆرۈڭ', apiHeading: 'لۇغەت API نى سىناڭ.', apiIntro: 'كىچىك، ئەسلىدىن يېزىلغان لايىھە سۆزلۈك. تولۇق ياكى مۇتەخەسسىس تەكشۈرگەن لۇغەت ئەمەس.', draftBadge: 'لايىھە سانلىق مەلۇمات', dictionaryLabel: 'ئۇيغۇرچە ياكى لاتىنچە سۆز كىرگۈزۈڭ', dictionarySearch: 'ئىزدەش ←', apiPrivacy: 'سوئالىڭىز مۇشۇ ئىزدەشنى بېسىشتا ئاممىۋى Lughet API غا ئەۋەتىلىدۇ.', dictionaryReady: 'تەييار. بىر سۆزنى سىناپ بېقىڭ.', offlineDictionary: 'تورسىز لۇغەت مىسالىنى ئېچىش ↗',
     apiExplainEyebrow: 'مەنبە ئوچۇق', apiExplainHeading: 'سۆزدىن باشلىنىدۇ.', apiExplainDescription: 'ھەر بىر جاۋابتا سانلىق مەلۇمات نەشرى ۋە مەنبەسى بار. SDK ئارقىلىق API غا ئۇلىنىڭ ياكى يەرلىك JSON بىلەن تورسىز ئىشلەڭ.', apiFeature1: 'ئىزدەش ۋە سۆز تەكلىپى', apiFeature2: 'بۈگۈنكى سۆز', apiFeature3: 'مەنبە ۋە نەشر ئۇچۇرى', apiDocs: 'API قوللانمىسى ↗', dictionaryContribute: 'يېڭى سۆز تەكلىپ قىلىش ↗',
-    contributeEyebrow: '04 / سىزنىڭ ئورنىڭىزمۇ بار', contributeLine1: 'بىر كود قۇرى.', contributeLine2: 'بىر ئورتاق كەلگۈسى.', contributeDescription: 'سوئال يېزىڭ، بىر خاتالىقنى تۈزىتىڭ، ئۇيغۇرچە ئىپادىنى ياخشىلاڭ ياكى نەقىش تەكلىپ قىلىڭ. كىچىك تۆھپىلەرمۇ يېڭى يول ئاچىدۇ.', shareIdea: 'ئىدىيەڭىزنى ئورتاقلىشىڭ ↗', browseSource: 'مەنبە كودلارنى كۆرۈش ↗', contribution1: 'بىر سوئالنى تەكشۈرۈڭ', contribution1Detail: 'تىل ۋە جاۋاب ئۆلچىمىگە ياردەم بېرىڭ.', contribution2: 'بىر مىسال قوشۇڭ', contribution2Detail: 'ئارىلاش يېزىقتىكى مەسىلىنى ئورتاقلىشىڭ.', contribution3: 'بىر نەقىش تەكلىپ قىلىڭ', contribution3Detail: 'مەدەنىيەت بىلەن ئىجادنى ئۇلاڭ.', footerNote: 'ئۇيغۇرچە ئىجاد ئۈچۈن ئوچۇق قوراللار.', feedback: 'پىكىر',
+    contributeEyebrow: '05 / سىزنىڭ ئورنىڭىزمۇ بار', contributeLine1: 'بىر كود قۇرى.', contributeLine2: 'بىر ئورتاق كەلگۈسى.', contributeDescription: 'سوئال يېزىڭ، بىر خاتالىقنى تۈزىتىڭ، ئۇيغۇرچە ئىپادىنى ياخشىلاڭ ياكى نەقىش تەكلىپ قىلىڭ. كىچىك تۆھپىلەرمۇ يېڭى يول ئاچىدۇ.', shareIdea: 'ئىدىيەڭىزنى ئورتاقلىشىڭ ↗', browseSource: 'مەنبە كودلارنى كۆرۈش ↗', contribution1: 'بىر سوئالنى تەكشۈرۈڭ', contribution1Detail: 'تىل ۋە جاۋاب ئۆلچىمىگە ياردەم بېرىڭ.', contribution2: 'بىر مىسال قوشۇڭ', contribution2Detail: 'ئارىلاش يېزىقتىكى مەسىلىنى ئورتاقلىشىڭ.', contribution3: 'بىر نەقىش تەكلىپ قىلىڭ', contribution3Detail: 'مەدەنىيەت بىلەن ئىجادنى ئۇلاڭ.', footerNote: 'ئۇيغۇرچە ئىجاد ئۈچۈن ئوچۇق قوراللار.', feedback: 'پىكىر',
     source: 'مەنبە', demo: 'سىناش', docs: 'قوللانما', releases: 'نەشرلەر ↗', pendingPackage: 'npm ئېلانى كۈتۈلۈۋاتىدۇ', copied: 'بۇيرۇق كۆچۈرۈلدى ✓', copyFailed: 'ئاپتوماتىك كۆچۈرگىلى بولمىدى؛ بۇيرۇقنى تاللاپ كۆچۈرۈڭ.', catalogFailed: 'تۈرلەرنى يۈكلىگىلى بولمىدى. GitHub تەشكىلاتىنى بىۋاسىتە ئاچسىڭىز بولىدۇ.', dictionaryLoading: 'API دىن ئىزدەلىۋاتىدۇ…', dictionaryEmpty: 'ماس سۆز تېپىلمىدى. بۇ لايىھە لۇغەتنىڭ دائىرىسى كىچىك.', dictionaryFailed: 'API غا ئۇلىنالمىدى. تۆۋەندىكى تورسىز لۇغەت مىسالىنى سىناپ بېقىڭ.', queryInvalid: '1 دىن 80 گىچە ھەرپ كىرگۈزۈڭ.', sourceLabel: 'مەنبە', versionLabel: 'نەشر', lightTheme: 'يورۇق كۆرۈنۈشكە ئالماشتۇرۇش', darkTheme: 'قاراڭغۇ كۆرۈنۈشكە ئالماشتۇرۇش',
   },
   en: {
-    skip: 'Skip to projects', brandTag: 'Inspired by heritage. Open to everyone.', navigation: 'Main navigation', projectsNav: 'Projects', apiNav: 'Try the API', contributeNav: 'Contribute',
+    skip: 'Skip to content', brandTag: 'Inspired by heritage. Open to everyone.', navigation: 'Main navigation', projectsNav: 'Projects', apiNav: 'Try the API', contributeNav: 'Contribute',
     eyebrow: 'A shared language. An open future.', heroLine1: 'Build in Uyghur.', heroLine2: 'Share with everyone.', heroDescription: 'From embroidery to code, from a single letter to a useful new tool. An open place to build, learn, and share better Uyghur experiences on the web.', browseProjects: 'Explore the projects', joinBuilding: 'Build with us', heroCaption: 'Culture, language, and creative work in one place.',
     artLabel: 'Original digital artwork inspired by embroidery', loomLabel: 'THREAD × CODE', loomSide: 'Woven together.', loomBottom: 'Every thread, a new beginning.', factProjects: 'open projects', factPackages: 'release packages', factLanguages: 'bilingual documentation',
-    projectsEyebrow: '01 / READY TO BUILD', projectsHeading: 'One idea. Many possibilities.', projectsIntro: 'Use a tool in your own project, improve it, or bring a new idea to the community.', filterLabel: 'Filter projects by category', searchPlaceholder: 'Search a project, tool, or topic…', searchLabel: 'Search projects', catalogLoading: 'Loading projects…', noResults: 'No projects match your search.', clearFilters: 'Clear the filters ↺',
-    installEyebrow: '02 / INTO YOUR PROJECT', installHeading: 'Start with one command.', installDescription: 'Install directly from npm. Each package comes with its own documentation and working examples.', choosePackage: 'Choose a package', copyLabel: 'Copy the installation command', registryPending: 'npm registry publication is pending. This command installs a versioned GitHub archive or release package.',
-    apiEyebrow: '03 / SEE THE RESPONSE', apiHeading: 'Try the dictionary API.', apiIntro: 'A small, originally authored draft vocabulary. It is not a comprehensive or expert-reviewed dictionary.', draftBadge: 'DRAFT VOCABULARY', dictionaryLabel: 'Enter a word in Uyghur or Latin script', dictionarySearch: 'Search →', apiPrivacy: 'Pressing Search sends your query to the public Lughet API.', dictionaryReady: 'Ready when you are. Try a word.', offlineDictionary: 'Open the offline dictionary demo ↗',
+    packagesNav: 'npm packages', playgroundNav: 'Playground', browsePackages: 'Browse the packages', tryLive: 'Try it live', heroWordLabel: 'A live example of Uyghur suffixes', packagesEyebrow: '01 / npm', packagesHeading1: 'One command.', packagesHeading2: 'Tools ready for Uyghur.', packagesIntro: 'Every package is on npm under @uyghurcommunity. Pick one to see what it does, how to install it, and an example we actually ran.', packagesFilter: 'Filter packages', packagesLoading: 'Loading packages…', playgroundEyebrow: '02 / PLAYGROUND', playgroundHeading1: 'Type a word.', playgroundHeading2: 'Watch the rules work.', playgroundIntro: 'Everything here is computed in your browser by the grammar and intl packages. Nothing is sent to a server.', playgroundTabs: 'Playground', grammarTab: 'Noun forms', intlTab: 'Message templates', nounLabel: 'Type a Uyghur noun', harmonyLegend: 'Vowel harmony', harmonyAuto: 'Automatic', harmonyBack: 'Back', harmonyFront: 'Front', presetsLabel: 'Examples', templateLabel: 'Message template (ICU)', valuesLabel: 'Values', outputLabel: 'Result',
+    projectsEyebrow: '03 / READY TO BUILD', projectsHeading: 'One idea. Many possibilities.', projectsIntro: 'Use a tool in your own project, improve it, or bring a new idea to the community.', filterLabel: 'Filter projects by category', searchPlaceholder: 'Search a project, tool, or topic…', searchLabel: 'Search projects', catalogLoading: 'Loading projects…', noResults: 'No projects match your search.', clearFilters: 'Clear the filters ↺',
+    apiEyebrow: '04 / SEE THE RESPONSE', apiHeading: 'Try the dictionary API.', apiIntro: 'A small, originally authored draft vocabulary. It is not a comprehensive or expert-reviewed dictionary.', draftBadge: 'DRAFT VOCABULARY', dictionaryLabel: 'Enter a word in Uyghur or Latin script', dictionarySearch: 'Search →', apiPrivacy: 'Pressing Search sends your query to the public Lughet API.', dictionaryReady: 'Ready when you are. Try a word.', offlineDictionary: 'Open the offline dictionary demo ↗',
     apiExplainEyebrow: 'OPEN PROVENANCE', apiExplainHeading: 'It begins with a word.', apiExplainDescription: 'Responses include dataset version and source information. Connect through the SDK, or work offline with the local JSON adapter.', apiFeature1: 'Search and suggestions', apiFeature2: 'Word of the day', apiFeature3: 'Source and version information', apiDocs: 'Read the API documentation ↗', dictionaryContribute: 'Propose a dictionary entry ↗',
-    contributeEyebrow: '04 / THERE IS A PLACE FOR YOU', contributeLine1: 'One line of code.', contributeLine2: 'A shared future.', contributeDescription: 'Ask a question, fix a bug, improve Uyghur wording, or suggest a pattern. Small contributions open new paths.', shareIdea: 'Share your idea ↗', browseSource: 'Browse the source ↗', contribution1: 'Review one task', contribution1Detail: 'Help improve language and answer criteria.', contribution2: 'Add an example', contribution2Detail: 'Share a mixed-script layout problem.', contribution3: 'Suggest a pattern', contribution3Detail: 'Connect culture with creative work.', footerNote: 'Open tools for creating in Uyghur.', feedback: 'Feedback',
+    contributeEyebrow: '05 / THERE IS A PLACE FOR YOU', contributeLine1: 'One line of code.', contributeLine2: 'A shared future.', contributeDescription: 'Ask a question, fix a bug, improve Uyghur wording, or suggest a pattern. Small contributions open new paths.', shareIdea: 'Share your idea ↗', browseSource: 'Browse the source ↗', contribution1: 'Review one task', contribution1Detail: 'Help improve language and answer criteria.', contribution2: 'Add an example', contribution2Detail: 'Share a mixed-script layout problem.', contribution3: 'Suggest a pattern', contribution3Detail: 'Connect culture with creative work.', footerNote: 'Open tools for creating in Uyghur.', feedback: 'Feedback',
     source: 'Source', demo: 'Demo', docs: 'Docs', releases: 'Releases ↗', pendingPackage: 'npm release pending', copied: 'Command copied ✓', copyFailed: 'Could not copy automatically. Select and copy the command.', catalogFailed: 'Could not load the project catalog. You can open the GitHub organization directly.', dictionaryLoading: 'Searching the live API…', dictionaryEmpty: 'No matching words. This draft vocabulary is intentionally small.', dictionaryFailed: 'Could not reach the API. Try the offline dictionary demo below.', queryInvalid: 'Enter between 1 and 80 characters.', sourceLabel: 'Source', versionLabel: 'Version', lightTheme: 'Switch to light appearance', darkTheme: 'Switch to dark appearance',
   },
 };
-let language = 'ug', theme = 'dark', catalog, activeCategory = 'all', chosenPackage = '', lastDictionaryData;
+let language = 'ug', theme = 'dark', catalog, activeCategory = 'all', lastDictionaryData;
 let dictionaryState = 'dictionaryReady', dictionaryRequest = 0, controller, catalogFailed = false;
 try { if (localStorage.getItem('ug-community-language') === 'en') language = 'en'; if (localStorage.getItem('ug-community-theme') === 'light') theme = 'light'; } catch (_) {}
 const t = (key) => messages[language][key] || key;
@@ -51,7 +51,7 @@ function applyLanguage() {
   $('language-toggle').textContent = language === 'ug' ? 'English' : 'ئۇيغۇرچە';
   $('language-toggle').setAttribute('aria-label', language === 'ug' ? 'Switch to English' : 'ئۇيغۇرچىگە ئالماشتۇرۇش');
   $('language-toggle').lang = language === 'ug' ? 'en' : 'ug';
-  if (catalog) { renderCategories(); renderProjects(); renderPackages(); }
+  if (catalog) { renderCategories(); renderProjects(); }
   else if (catalogFailed) $('catalog-status').textContent = t('catalogFailed');
   $('dictionary-status').textContent = t(dictionaryState);
   if (lastDictionaryData) renderDictionary(lastDictionaryData);
@@ -106,19 +106,6 @@ function renderProjects() {
   $('empty-results').hidden = projects.length > 0;
   $('catalog-status').textContent = language === 'ug' ? `${catalog.projects.length} تۈردىن ${projects.length} سى كۆرسىتىلدى` : `Showing ${projects.length} of ${catalog.projects.length} projects`;
 }
-function renderPackages() {
-  const packages = installablePackages(catalog);
-  if (!packages.some((project) => project.id === chosenPackage)) chosenPackage = packages[0]?.id || '';
-  $('package-select').replaceChildren(...packages.map((project) => {
-    const option = element('option', `${project.title[language]} — ${project.package}`);
-    option.value = project.id; option.selected = project.id === chosenPackage;
-    return option;
-  }));
-  const project = packages.find((project) => project.id === chosenPackage);
-  $('install-command').textContent = project ? buildInstallCommand(project, { registryStatus: catalog.registryStatus }) : '';
-  $('registry-note').hidden = catalog.registryStatus !== 'pending';
-  $('copy-command').disabled = !project;
-}
 function dictionaryStatus(key) {
   dictionaryState = key;
   $('dictionary-status').textContent = t(key);
@@ -148,22 +135,8 @@ function renderDictionary(payload) {
 $('project-search').addEventListener('input', (event) => { event.target.lang = /[\u0600-\u06ff]/u.test(event.target.value) ? 'ug' : language; if (catalog) renderProjects(); });
 $('dictionary-query').addEventListener('input', (event) => { event.target.lang = /[\u0600-\u06ff]/u.test(event.target.value) ? 'ug' : 'en'; });
 $('clear-filters').addEventListener('click', () => { activeCategory = 'all'; $('project-search').value = ''; renderCategories(); renderProjects(); $('project-search').focus(); });
-$('package-select').addEventListener('change', (event) => { chosenPackage = event.target.value; renderPackages(); $('copy-status').textContent = ''; });
 $('language-toggle').addEventListener('click', () => { language = language === 'ug' ? 'en' : 'ug'; applyLanguage(); try { localStorage.setItem('ug-community-language', language); } catch (_) {} });
 $('theme-toggle').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); try { localStorage.setItem('ug-community-theme', theme); } catch (_) {} });
-$('copy-command').addEventListener('click', async () => {
-  const text = $('install-command').textContent;
-  if (!text) return;
-  let copied = false;
-  try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); copied = true; } } catch (_) {}
-  if (!copied) {
-    const textarea = element('textarea'); textarea.value = text; textarea.style.cssText = 'position:fixed;inset:0;opacity:0;pointer-events:none';
-    document.body.appendChild(textarea); textarea.select();
-    try { copied = document.execCommand('copy'); } catch (_) {}
-    textarea.remove(); $('copy-command').focus({ preventScroll: true });
-  }
-  $('copy-status').textContent = t(copied ? 'copied' : 'copyFailed');
-});
 $('dictionary-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!catalog) return;
@@ -202,11 +175,10 @@ async function start() {
     catalog = data;
     $('project-count').textContent = catalog.projects.length;
     $('package-count').textContent = installablePackages(catalog).length;
-    renderCategories(); renderProjects(); renderPackages();
+    renderCategories(); renderProjects();
   } catch (_) {
     catalogFailed = true;
     $('catalog-status').textContent = t('catalogFailed');
-    $('copy-command').disabled = true;
     $('dictionary-button').disabled = true;
   }
 }

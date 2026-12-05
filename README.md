@@ -16,6 +16,13 @@ A buildless, dependency-free catalog connecting ten public projects: Doppa, Dopp
 
 [ئۇيغۇرچە UI نىڭ 6 ئەسلى جانلىق مىسالى](https://uyghurcommunity.github.io/uyghur-ui/interactions.html)نى كۇنۇپكا تاختىسى ۋە چەكمە ئېكران بىلەن سىناڭ. ھەر بىر مىسالنى CSS ۋە JavaScript قوشۇلغان مۇستەقىل HTML ھۆججىتى سۈپىتىدە چۈشۈرەلەيسىز. [قاچىلاش ۋە ئىشلىتىش قوللانمىسى](https://uyghurcommunity.github.io/uyghur-ui/guide/introduction.html)مۇ بار.
 
+## What's on the page
+
+- **Hero:** a live word gains one suffix at a time (كىتاب → كىتابلار → كىتابلىرىمىز → كىتابلىرىمىزغا). `@uyghurcommunity/grammar` computes each step in the browser. A pause button stops it, and it stays still under reduced motion.
+- **01 / npm:** all 12 packages, filterable by area. Each detail panel shows version, environment, dependencies, license, what the package does, a copyable install command, a highlighted example and that example's real output, plus npm, source and docs links. Every package has a shareable link, for example `#pkg-grammar`.
+- **02 / Playground:** type a Uyghur noun to see its full table of forms (8 cases × 5 number/possessor columns), or edit an ICU message and watch `@uyghurcommunity/intl` format it. Everything runs locally; nothing is sent to a server.
+- **03 / Projects, 04 / Dictionary API, 05 / Contribute:** as before.
+
 ## Run locally
 
 No package installation or build is required. From this directory:
@@ -27,6 +34,10 @@ python3 -m http.server 4173
 Open <http://localhost:4173/>. Serve over HTTP, since the page loads ES modules and `projects.json`.
 
 ## Content and configuration
+
+[`packages.json`](packages.json) holds the npm section: bilingual titles, summaries and three features per package, the install command (with an `install` override where a package needs companions, such as React for `ui-react`), and one example with its output. **Every example was run against the version on npm** (`verification` records how: `executed`, `executed-in-chromium` or `checked-against-source`). Update the example, output and version together when a package is released. In feature text, wrap code in backticks so it renders as isolated left-to-right `<code>`. `npm run check` validates the file, and a test checks that it lists exactly the packages in `projects.json`.
+
+The live examples use copies of `@uyghurcommunity/grammar` and `@uyghurcommunity/intl` in [`assets/vendor/`](assets/vendor/README.md), whose README records versions and SHA-256 hashes. A test fails if a copy no longer matches.
 
 [`projects.json`](projects.json) is the catalog and deployment configuration.
 

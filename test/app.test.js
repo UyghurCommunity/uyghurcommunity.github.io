@@ -77,12 +77,9 @@ async function harness({ failCatalog = false, api, preferences = {} } = {}) {
   return { nodes, root, storage, copied, calls, context };
 }
 
-test('application loads thirteen cards, twelve release packages, and honest registry status', async () => {
+test('application loads thirteen cards and counts twelve npm packages', async () => {
   const app = await harness();
   assert.equal(app.nodes.get('project-grid').children.length, 13);
-  assert.equal(app.nodes.get('package-select').children.length, 12);
-  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/doppa');
-  assert.equal(app.nodes.get('registry-note').hidden, true);
   assert.equal(app.nodes.get('project-count').textContent, '13');
   assert.equal(app.nodes.get('package-count').textContent, '12');
 });
@@ -101,21 +98,26 @@ test('category and text search combine, then clear restores all cards', async ()
   assert.equal(app.nodes.get('project-search').focused, true);
 });
 
-test('language and appearance toggles persist without losing package choice', async () => {
+test('language and appearance toggles persist', async () => {
   const app = await harness();
-  const select = app.nodes.get('package-select');
-  select.children.forEach((option) => { option.selected = option.value === 'lughet-api'; });
-  await select.emit('change');
   await app.nodes.get('language-toggle').emit('click');
   assert.equal(app.root.lang, 'en');
   assert.equal(app.root.dir, 'ltr');
   assert.equal(app.storage.get('ug-community-language'), 'en');
-  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/lughet');
   await app.nodes.get('theme-toggle').emit('click');
   assert.equal(app.root.dataset.theme, 'light');
   assert.equal(app.storage.get('ug-community-theme'), 'light');
-  await app.nodes.get('copy-command').emit('click');
-  assert.equal(app.copied[0], app.nodes.get('install-command').textContent);
+});
+
+test('every translated label in the page exists in both Uyghur and English', () => {
+  const keys = new Set([...html.matchAll(/data-i18n(?:-aria|-placeholder)?="([^"]+)"/g)].map((m) => m[1]));
+  const tables = source.slice(source.indexOf('const messages = {'), source.indexOf('let language ='));
+  const [ug, en] = tables.split(/\n  en: \{/);
+  for (const key of keys) {
+    assert.match(ug, new RegExp(`[{,\\s]${key}:`), `ug ${key}`);
+    assert.match(en, new RegExp(`[{,\\s]${key}:`), `en ${key}`);
+  }
+  assert.ok(keys.has('packagesHeading1') && keys.has('grammarTab'));
 });
 
 test('saved English and light preferences restore on startup', async () => {
@@ -185,20 +187,14 @@ test('invalid API payload fails safely and unsafe source links are omitted', asy
   assert.equal(provenance.children.length, 0);
 });
 
-test('new projects are searchable and new release package choices survive language changes', async () => {
+test('new projects are searchable by package name', async () => {
   const app = await harness();
   app.nodes.get('project-search').value = '@uyghurcommunity/create';
   await app.nodes.get('project-search').emit('input');
   assert.equal(app.nodes.get('project-grid').children.length, 1);
   assert.match(app.nodes.get('project-grid').textContent, /@uyghurcommunity\/create/);
-  const select = app.nodes.get('package-select');
-  select.children.forEach((option) => { option.selected = option.value === 'uyghur-starters'; });
-  await select.emit('change');
-  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/create');
   await app.nodes.get('language-toggle').emit('click');
-  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/create');
-  await app.nodes.get('copy-command').emit('click');
-  assert.equal(app.copied[0], 'npm install @uyghurcommunity/create');
+  assert.match(app.nodes.get('project-grid').textContent, /Uyghur Starters/);
   await app.nodes.get('clear-filters').emit('click');
   assert.equal(app.nodes.get('project-grid').children.length, 13);
   assert.equal(app.nodes.get('package-count').textContent, '12');
@@ -212,11 +208,6 @@ test('cultural and map searches expose UI 0.4.0 and its current release in both 
   assert.match(app.nodes.get('project-grid').textContent, /110 SVG/);
   assert.match(app.nodes.get('project-grid').textContent, /63/);
   assert.match(app.nodes.get('project-grid').textContent, /v0\.4\.0/);
-  const select = app.nodes.get('package-select');
-  select.children.forEach((option) => { option.selected = option.value === 'uyghur-ui'; });
-  await select.emit('change');
-  const command = 'npm install @uyghurcommunity/ui';
-  assert.equal(app.nodes.get('install-command').textContent, command);
   await app.nodes.get('language-toggle').emit('click');
   assert.equal(app.nodes.get('project-grid').children.length, 1);
   assert.match(app.nodes.get('project-grid').textContent, /63 cultural/);
@@ -226,7 +217,6 @@ test('cultural and map searches expose UI 0.4.0 and its current release in both 
   await app.nodes.get('project-search').emit('input');
   assert.equal(app.nodes.get('project-grid').children.length, 1);
   assert.match(app.nodes.get('project-grid').textContent, /Uyghur UI/);
-  assert.equal(app.nodes.get('install-command').textContent, command);
   assert.equal(app.nodes.get('project-count').textContent, '13');
   assert.equal(app.nodes.get('package-count').textContent, '12');
 });
@@ -254,14 +244,9 @@ test('interaction searches expose six website demos, their live gallery, and doc
   assert.equal(app.nodes.get('package-count').textContent, '12');
 });
 
-test('React is an eighth install choice from the UI repository and survives language switching without an extra project card', async () => {
-  const app = await harness(), select = app.nodes.get('package-select');
-  assert.equal(select.children.length, 12);
-  select.children.forEach((option) => { option.selected = option.value === 'uyghur-ui-react'; }); await select.emit('change');
-  const command = 'npm install @uyghurcommunity/ui-react';
-  assert.equal(app.nodes.get('install-command').textContent, command);
-  await app.nodes.get('language-toggle').emit('click'); assert.equal(select.value, 'uyghur-ui-react'); assert.equal(app.nodes.get('install-command').textContent, command);
-  await app.nodes.get('copy-command').emit('click'); assert.equal(app.copied[0], command);
+test('the React adapter is a package without an extra project card', async () => {
+  const app = await harness();
+  await app.nodes.get('language-toggle').emit('click');
   app.nodes.get('project-search').value = '@uyghurcommunity/ui-react'; await app.nodes.get('project-search').emit('input');
   assert.equal(app.nodes.get('project-grid').children.length, 1); assert.match(app.nodes.get('project-grid').textContent, /4 cultural themes/); assert.match(app.nodes.get('project-grid').textContent, /22 Uyghur\/English guides/);
   assert.equal(app.nodes.get('project-count').textContent, '13'); assert.equal(app.nodes.get('package-count').textContent, '12');
