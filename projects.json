@@ -427,6 +427,71 @@
       "demo": "https://uyghurcommunity.github.io/uyghur-starters/",
       "docs": "https://github.com/UyghurCommunity/uyghur-starters#readme",
       "releases": "https://github.com/UyghurCommunity/uyghur-starters/releases"
+    },
+    {
+      "id": "uyghur-spell",
+      "title": {
+        "ug": "ئۇيغۇرچە ئىملا",
+        "en": "Uyghur Spell"
+      },
+      "description": {
+        "ug": "ئۇيغۇرچە ئىملا تەكشۈرۈش ۋە تۈزىتىش. قوشۇمچە ئۇلانغان سۆزلەرنى تونۇيدۇ، تۈزىتىش تەكلىپلىرىنى رەتلەيدۇ، تېكىستنى ئۆزلۈكىدىن ئۆزگەرتمەيدۇ. 60 مىڭ سۆزلۈك ۋىكىپېدىيە سۆز تىزىملىكى ئايرىم بولاق.",
+        "en": "Spell-checking and correction for Uyghur: recognises inflected words, ranks suggestions, and never rewrites your text on its own. An optional 60,000-word Wikipedia word list ships as a separate package."
+      },
+      "category": "language",
+      "type": {
+        "ug": "JavaScript كۈتۈپخانىسى",
+        "en": "JavaScript library"
+      },
+      "status": {
+        "ug": "v0.1.0",
+        "en": "v0.1.0"
+      },
+      "package": "@uyghurcommunity/spell",
+      "tags": [
+        "spell-check",
+        "spelling",
+        "morphology",
+        "suggestions",
+        "npm",
+        "ئىملا"
+      ],
+      "source": "https://github.com/UyghurCommunity/uyghur-spell",
+      "docs": "https://github.com/UyghurCommunity/uyghur-spell#readme",
+      "releases": "https://github.com/UyghurCommunity/uyghur-spell/releases"
+    },
+    {
+      "id": "uyghur-grammar",
+      "title": {
+        "ug": "ئۇيغۇرچە گرامماتىكا",
+        "en": "Uyghur Grammar"
+      },
+      "description": {
+        "ug": "ئىسىملارغا كۆپلۈك، تەۋەلىك ۋە كېلىش قوشۇمچىلىرىنى توغرا ئۇلايدۇ: سوزۇق تاۋۇش ماسلىشىشى، ئۈزۈك تاۋۇش ماسلىشىشى ۋە سوزۇق تاۋۇش ئاجىزلىشىشى. قائىدىلەر ئۇيغۇرچە ۋىكىپېدىيەدە سىنالغان؛ ئېنىق بولمىغان تاللاشلار ئايرىم كۆرسىتىلىدۇ.",
+        "en": "Adds plural, possessive and case endings to Uyghur nouns, with vowel harmony, voicing and vowel raising. Rules are measured against Uyghur Wikipedia, and uncertain choices are reported."
+      },
+      "category": "language",
+      "type": {
+        "ug": "JavaScript كۈتۈپخانىسى",
+        "en": "JavaScript library"
+      },
+      "status": {
+        "ug": "v0.1.0 · مۇتەخەسسىس تەكشۈرمىگەن",
+        "en": "v0.1.0 · Not expert-reviewed"
+      },
+      "package": "@uyghurcommunity/grammar",
+      "tags": [
+        "grammar",
+        "morphology",
+        "vowel harmony",
+        "inflection",
+        "npm",
+        "گرامماتىكا",
+        "قوشۇمچە"
+      ],
+      "source": "https://github.com/UyghurCommunity/uyghur-grammar",
+      "docs": "https://github.com/UyghurCommunity/uyghur-grammar#readme",
+      "releases": "https://github.com/UyghurCommunity/uyghur-grammar/releases"
     }
   ],
   "additionalPackages": [
@@ -439,6 +504,15 @@
       },
       "package": "@uyghurcommunity/ui-react",
       "archive": "https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-react-0.4.0.tgz"
+    },
+    {
+      "id": "uyghur-spell-lexicon-wiki",
+      "repository": "uyghur-spell",
+      "title": {
+        "ug": "ئۇيغۇرچە ئىملا · ۋىكىپېدىيە سۆز تىزىملىكى",
+        "en": "Uyghur Spell · Wikipedia word list"
+      },
+      "package": "@uyghurcommunity/spell-lexicon-wiki"
     }
   ]
 }

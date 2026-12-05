@@ -18,7 +18,9 @@ export function validateCatalog(catalog) {
       if (!project[key] || ['ug', 'en'].some((language) => typeof project[key][language] !== 'string' || !project[key][language].trim())) errors.push(`${project.id}: ${key} needs Uyghur and English text.`);
     }
     if (!catalog.categories?.[project.category]) errors.push(`${project.id}: unknown category.`);
-    for (const key of ['source', 'demo', 'docs', 'releases']) if (!isWebURL(project[key])) errors.push(`${project.id}: invalid ${key} URL.`);
+    for (const key of ['source', 'docs', 'releases']) if (!isWebURL(project[key])) errors.push(`${project.id}: invalid ${key} URL.`);
+    // Libraries without a live demo page leave demo out; their card links to the docs instead.
+    if (project.demo !== undefined && !isWebURL(project.demo)) errors.push(`${project.id}: invalid demo URL.`);
     if (project.docsEnglish !== undefined && !isWebURL(project.docsEnglish)) errors.push(`${project.id}: invalid English documentation URL.`);
     if (project.package) {
       if (!project.package.startsWith('@uyghurcommunity/')) errors.push(`${project.id}: package must use the community scope.`);
