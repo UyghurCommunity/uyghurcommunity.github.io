@@ -76,14 +76,14 @@ function projectLink(url, text, className) {
 }
 function renderProjects() {
   const projects = filterProjects(catalog.projects, { query: $('project-search').value, category: activeCategory });
-  const symbols = { doppa: '✧', 'doppa-kit': '✳', 'uyghur-keyboard': '⌨', 'lughet-api': '⌕', 'uyghur-rtl-lab': '↔', 'uyghur-ai-eval': '✓', 'uyghur-ui': '▦', 'doppa-studio': '◈', 'uyghur-text': 'Aa', 'uyghur-starters': '▱' };
+  const symbols = { doppa: '✧', 'doppa-kit': '✳', 'uyghur-keyboard': '⌨', 'lughet-api': '⌕', 'uyghur-rtl-lab': '↔', 'uyghur-ai-eval': '✓', 'uyghur-ui': '▦', 'doppa-studio': '◈', 'uyghur-text': 'Aa', 'uyghur-starters': '▱', 'uyghur-spell': '✎', 'uyghur-grammar': '∴' };
   const fragment = document.createDocumentFragment();
   projects.forEach((project) => {
     const card = element('article', undefined, `project-card project-${project.category}`);
     const top = element('div', undefined, 'project-top');
     const symbol = element('span', symbols[project.id] || '✧', 'project-symbol'); symbol.setAttribute('aria-hidden', 'true');
     top.append(symbol, element('span', project.status[language], 'project-status'));
-    const title = element('h3'); title.append(projectLink(project.demo, project.title[language]));
+    const title = element('h3'); title.append(projectLink(project.demo || (language === 'en' ? project.docsEnglish || project.docs : project.docs), project.title[language]));
     card.append(top, element('p', project.type[language], 'project-type'), title, element('p', project.description[language], 'project-description'));
     const tags = element('div', undefined, 'project-tags');
     project.tags.slice(0, 3).forEach((tag) => tags.append(element('span', tag)));
@@ -96,7 +96,9 @@ function renderProjects() {
       card.append(packageRow);
     }
     const links = element('div', undefined, 'project-links');
-    links.append(projectLink(project.source, t('source')), projectLink(project.demo, t('demo')), projectLink(language === 'en' ? project.docsEnglish || project.docs : project.docs, t('docs')), projectLink(project.releases, t('releases'), 'release-link'));
+    links.append(projectLink(project.source, t('source')));
+    if (project.demo) links.append(projectLink(project.demo, t('demo')));
+    links.append(projectLink(language === 'en' ? project.docsEnglish || project.docs : project.docs, t('docs')), projectLink(project.releases, t('releases'), 'release-link'));
     card.append(links);
     fragment.append(card);
   });
