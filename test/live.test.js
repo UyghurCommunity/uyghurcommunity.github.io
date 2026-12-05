@@ -99,3 +99,41 @@ test('vendored grammar and intl match the hashes in assets/vendor/README.md', as
     assert.equal(createHash('sha256').update(content).digest('hex'), hash, file);
   }
 });
+
+test('the Uyghur UI icon copies match the combined hash in assets/vendor/README.md', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const readme = await readFile(new URL('../assets/vendor/README.md', import.meta.url), 'utf8');
+  const [, count, expected] = readme.match(/\| (\d+) \| `([0-9a-f]{64})` \|/);
+  const root = new URL('../assets/vendor/ui-icons/', import.meta.url);
+  const files = [];
+  const walk = async (dir, prefix) => { for (const entry of await readdir(dir, { withFileTypes: true })) { if (entry.isDirectory()) await walk(new URL(`${entry.name}/`, dir), `${prefix}${entry.name}/`); else files.push(`${prefix}${entry.name}`); } };
+  await walk(root, './');
+  files.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const lines = await Promise.all(files.map(async (f) => `${createHash('sha256').update(await readFile(new URL(f, root))).digest('hex')}  ${f}\n`));
+  assert.equal(files.length, Number(count));
+  assert.equal(createHash('sha256').update(lines.join('')).digest('hex'), expected);
+});
+
+test('the page uses our icons, not emoji or arrow characters', async () => {
+  const symbols = /[←-⇿⌀-⏿①-➿⤀-⥿⬀-⯿Ⅰ-Ⅿ\u{1F000}-\u{1FAFF}]/u;
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html.replace(/<svg[\s\S]*?<\/svg>/g, ''), symbols, 'index.html');
+  for (const file of ['app.js', 'showcase.js', 'playground.js', 'hero-word.js', 'icon-band.js']) {
+    const code = (await readFile(new URL(`../src/${file}`, import.meta.url), 'utf8')).replace(/^\s*(\/\/|\*|\/\*).*$/gm, '');
+    // "→" in data is turned into the ic-becomes icon by these two files, so it may appear there only.
+    const scrubbed = ['hero-word.js', 'showcase.js'].includes(file) ? code.replaceAll('→', '') : code;
+    assert.doesNotMatch(scrubbed, symbols, file);
+  }
+  for (const p of data.packages) for (const lang of ['ug', 'en']) for (const f of p.features[lang]) assert.doesNotMatch(f.replaceAll('→', ''), symbols, `${p.id} ${f}`);
+});
+
+test('every icon the site references exists in the vendored set', async () => {
+  const { access } = await import('node:fs/promises');
+  const sources = (await Promise.all(['../index.html', '../src/app.js', '../assets/icons.css', '../assets/showcase.css', '../assets/style.css', '../assets/motion.css'].map((f) => readFile(new URL(f, import.meta.url), 'utf8')))).join('\n');
+  const names = new Set([...sources.matchAll(/ui-icons\/((?:color\/)?[a-z-]+)\.svg/g)].map((m) => m[1]));
+  for (const m of sources.matchAll(/\['([a-z-]+)'(, true)?\]/g)) names.add(m[2] ? `color/${m[1]}` : m[1]);
+  assert.ok(names.size > 20);
+  for (const name of names) await access(new URL(`../assets/vendor/ui-icons/${name}.svg`, import.meta.url));
+  const catalog = await json('../assets/vendor/ui-icons/icon-catalog.json');
+  assert.equal(catalog.icons.filter((i) => i.variants.includes('color')).length, 63);
+});

@@ -189,12 +189,12 @@
       "features": {
         "ug": [
           "سۆز، جۈملە ۋە ھەرپ بويىچە ئايرىش، UTF-16 ئورنى بىلەن",
-          "نەشر نومۇرلۇق `UEY↔ULY` ۋە `UEY↔USY` يېزىق ئالماشتۇرۇش",
+          "`UEY`، `ULY` ۋە `USY` يېزىقلىرى ئارا نەشر نومۇرلۇق ئالماشتۇرۇش",
           "تازىلاشنى ئالدىن كۆرىسىز؛ ھېچنەرسە ئۆزلۈكىدىن ئۆزگەرمەيدۇ"
         ],
         "en": [
           "Word, sentence and grapheme tokenization with UTF-16 offsets",
-          "Versioned `UEY↔ULY` and `UEY↔USY` transliteration profiles",
+          "Versioned transliteration between `UEY`, `ULY` and `USY`",
           "Opt-in cleanup previews; nothing is rewritten automatically"
         ]
       },

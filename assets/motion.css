@@ -21,8 +21,8 @@
 .loom-card[data-motion=running] .loom-weft path,.loom-card[data-motion=running] .loom-warp path,.loom-card[data-motion=running] .loom-stitched-petal,.loom-card[data-motion=running] .loom-lattice,.loom-card[data-motion=running] .loom-shuttle,.loom-card[data-motion=running] .loom-node{animation-play-state:running}
 .loom-motion{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;background:#b2c49d08;color:#c2ceb6;border:1px solid #9fb38d44;border-radius:20px;font-size:12px;line-height:1.8;white-space:nowrap}
 .loom-motion[hidden]{display:none}
-.loom-motion:before{content:'Ⅱ';font:10px Arial,sans-serif;color:#d8bd80}
-.loom-motion[aria-pressed=true]:before{content:'▷'}
+.loom-motion:before{content:'';width:1em;height:1em;background-color:currentColor;-webkit-mask:url(vendor/ui-icons/pause.svg) center/contain no-repeat;mask:url(vendor/ui-icons/pause.svg) center/contain no-repeat;color:#d8bd80}
+.loom-motion[aria-pressed=true]:before{-webkit-mask-image:url(vendor/ui-icons/play.svg);mask-image:url(vendor/ui-icons/play.svg)}
 .loom-motion:hover{border-color:#d8bd8088}
 .loom-motion:disabled{opacity:.65}
 .loom-top{min-height:57px}

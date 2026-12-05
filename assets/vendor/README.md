@@ -27,3 +27,18 @@ its local `LICENSE`.
 
 To update: copy the new release's `src/*.js` and `LICENSE`, repeat the one-line
 import change, record the new hashes here, and rerun `npm test`.
+
+## Uyghur UI icons
+
+`ui-icons/` holds the icon set from `@uyghurcommunity/ui@0.4.0`, copied unchanged from
+the npm tarball: the 111 outline icons (`*.svg`), the 63 colour cultural icons
+(`color/*.svg`), `icon-catalog.json` with their Uyghur and English names, and the
+package's `LICENSE` and `THIRD_PARTY_NOTICES.md`. The site uses them instead of
+emoji and arrow characters, and shows every colour icon in the icon band.
+
+| Files | Combined SHA-256 |
+| --- | --- |
+| 176 | `09f08c9d608dbcc8f355b96385996e72a1821802d06f6fb25e4aae547894524e` |
+
+The combined hash is `sha256sum` over the sorted list of each file's
+`sha256sum` (`cd ui-icons && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum`).

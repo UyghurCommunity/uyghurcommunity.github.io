@@ -970,7 +970,9 @@ select {
 }
 
 .api-explanation li:before {
-  content:"✓";
+  content:"";
+  width:.9em; height:.9em; display:inline-block; background-color:currentColor;
+  -webkit-mask:url(vendor/ui-icons/check.svg) center/contain no-repeat; mask:url(vendor/ui-icons/check.svg) center/contain no-repeat;
   font:11px Arial;
   color:var(--teal);
   margin-inline-end:9px;

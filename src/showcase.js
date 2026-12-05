@@ -9,14 +9,14 @@ import { highlightInto } from './highlight.js';
 
 const TEXT = {
   ug: {
-    all: 'ھەممىسى', install: 'قاچىلاش', run: 'ئىجرا قىلىش', peers: (list) => `بىللە قاچىلىنىدۇ: ${list.join('، ')}`, copy: 'كۆچۈرۈش', copied: 'كۆچۈرۈلدى ✓', copyFailed: 'بۇيرۇقنى تاللاپ كۆچۈرۈڭ.', example: 'مىسال', output: 'نەتىجە',
-    features: 'نېمە قىلالايدۇ', tryLive: 'توركۆرگۈدە سىناپ بېقىڭ ↓', npm: 'npm ↗', source: 'مەنبە ↗', docs: 'قوللانما ↗',
+    all: 'ھەممىسى', install: 'قاچىلاش', run: 'ئىجرا قىلىش', peers: (list) => `بىللە قاچىلىنىدۇ: ${list.join('، ')}`, copy: 'كۆچۈرۈش', copied: 'كۆچۈرۈلدى', copyFailed: 'بۇيرۇقنى تاللاپ كۆچۈرۈڭ.', example: 'مىسال', output: 'نەتىجە',
+    features: 'نېمە قىلالايدۇ', tryLive: 'توركۆرگۈدە سىناپ بېقىڭ', npm: 'npm', source: 'مەنبە', docs: 'قوللانما',
     deps: (n) => (n === 0 ? 'قوشۇمچە بوغچا يوق' : `${n} بوغچىغا تايىنىدۇ`), env: { node: 'Node.js', browser: 'توركۆرگۈ', both: 'Node.js + توركۆرگۈ', cli: 'بۇيرۇق قۇرى' },
     failed: 'بوغچا ئۇچۇرلىرىنى يۈكلىگىلى بولمىدى. npm دىكى @uyghurcommunity بەتنى ئېچىڭ.', count: (shown, all) => `${all} بوغچىدىن ${shown} سى`, verified: { executed: 'مىسال ئىجرا قىلىپ تەكشۈرۈلدى', 'executed-in-chromium': 'مىسال توركۆرگۈدە تەكشۈرۈلدى', 'checked-against-source': 'مىسال مەنبە كودقا سېلىشتۇرۇلدى' },
   },
   en: {
-    all: 'All', install: 'Install', run: 'Run', peers: (list) => `peer: ${list.join(', ')}`, copy: 'Copy', copied: 'Copied ✓', copyFailed: 'Select the command and copy it.', example: 'Example', output: 'Output',
-    features: 'What it does', tryLive: 'Try it in your browser ↓', npm: 'npm ↗', source: 'Source ↗', docs: 'Docs ↗',
+    all: 'All', install: 'Install', run: 'Run', peers: (list) => `peer: ${list.join(', ')}`, copy: 'Copy', copied: 'Copied', copyFailed: 'Select the command and copy it.', example: 'Example', output: 'Output',
+    features: 'What it does', tryLive: 'Try it in your browser', npm: 'npm', source: 'Source', docs: 'Docs',
     deps: (n) => (n === 0 ? 'no dependencies' : `${n} ${n === 1 ? 'dependency' : 'dependencies'}`), env: { node: 'Node.js', browser: 'Browser', both: 'Node.js + browser', cli: 'Command line' },
     failed: 'Could not load the package details. Open @uyghurcommunity on npm instead.', count: (shown, all) => `${shown} of ${all} packages`, verified: { executed: 'example run and checked', 'executed-in-chromium': 'example checked in a browser', 'checked-against-source': 'example checked against the source' },
   },
@@ -45,7 +45,11 @@ export function validatePackages(data) {
 
 /** Feature text marks code with backticks; code becomes an isolated LTR <code>, the rest stays text. */
 export function richText(text) {
-  return text.split('`').map((part, i) => (i % 2 ? el('code', { text: part, attrs: { dir: 'ltr' } }) : document.createTextNode(part))).filter((node) => node.textContent);
+  return text.split('`').flatMap((part, i) => {
+    if (i % 2) return [el('code', { text: part, attrs: { dir: 'ltr' } })];
+    // "→" between Uyghur words ("مەكتەپ → مەكتىپى") becomes our arrow icon.
+    return part.split('→').flatMap((piece, j) => [...(j ? [el('span', { className: 'ic ic-becomes', attrs: { 'aria-hidden': 'true' } })] : []), document.createTextNode(piece)]);
+  }).filter((node) => node.textContent || node.className);
 }
 
 export const installCommand = (p) => p.install ?? `npm install ${p.package}`;
@@ -96,6 +100,7 @@ export function mountShowcase(root, data) {
       try { await navigator.clipboard.writeText(command); ok = true; } catch { /* fall through */ }
       if (!ok) { const range = document.createRange(); range.selectNodeContents(commandCode); getSelection().removeAllRanges(); getSelection().addRange(range); }
       status.textContent = ok ? t.copied : t.copyFailed;
+      status.classList.toggle('is-ok', ok);
     });
     const code = el('code', { attrs: { dir: 'ltr' } });
     highlightInto(code, p.example.code, p.example.language);
@@ -105,9 +110,9 @@ export function mountShowcase(root, data) {
       p.output ? el('div', { className: 'pkg-output' }, [el('span', { text: t.output }), el('pre', { text: p.output, attrs: { dir: 'auto' } })]) : null,
     ]);
     const links = el('div', { className: 'pkg-links' }, [
-      el('a', { text: t.npm, attrs: { href: npmURL(p) } }),
-      el('a', { text: t.source, attrs: { href: p.source } }),
-      el('a', { text: t.docs, attrs: { href: p.docs } }),
+      el('a', { text: t.npm, className: 'ext', attrs: { href: npmURL(p) } }),
+      el('a', { text: t.source, className: 'ext', attrs: { href: p.source } }),
+      el('a', { text: t.docs, className: 'ext', attrs: { href: p.docs } }),
       p.playground ? el('a', { text: t.tryLive, className: 'pkg-try', attrs: { href: '#playground', 'data-playground': p.playground } }) : null,
     ]);
     $('detail').replaceChildren(
