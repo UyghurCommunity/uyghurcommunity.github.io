@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "groups": {
+    "language": {
+      "ug": "تىل قوراللىرى",
+      "en": "Language"
+    },
+    "interface": {
+      "ug": "UI ۋە كىرگۈزۈش",
+      "en": "UI and input"
+    },
+    "tools": {
+      "ug": "باشلاش ۋە باھالاش",
+      "en": "Starters and evaluation"
+    },
+    "culture": {
+      "ug": "مەدەنىيەت",
+      "en": "Culture"
+    }
+  },
+  "packages": [
+    {
+      "id": "uyghur-grammar",
+      "package": "@uyghurcommunity/grammar",
+      "group": "language",
+      "version": "0.1.0",
+      "license": "MIT",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە گرامماتىكا",
+        "en": "Uyghur Grammar"
+      },
+      "summary": {
+        "ug": "ئۇيغۇرچە ئىسىملارغا كۆپلۈك، تەۋەلىك ۋە كېلىش قوشۇمچىلىرىنى سوزۇق تاۋۇش ماسلىشىشى ۋە ئاجىزلىشىشقا ماس ئۇلايدۇ؛ قائىدىلەر ئۇيغۇرچە ۋىكىپېدىيەدە سىنالغان.",
+        "en": "Adds plural, possessive and case endings to Uyghur nouns with vowel harmony, voicing and raising, measured against Uyghur Wikipedia."
+      },
+      "features": {
+        "ug": [
+          "كۆپلۈك، 6 تەۋەلىك ۋە 7 كېلىش، خالىغان بىرىكمىدە",
+          "ماسلىشىش، جاراڭلىق-جاراڭسىزلىق، ئاجىزلىشىش (مەكتەپ → مەكتىپى) ۋە چۈشۈپ قېلىش",
+          "ئېنىق بولمىغان تاللاشلارنى يوشۇرماي ئايرىم كۆرسىتىدۇ"
+        ],
+        "en": [
+          "Plural, 6 possessives and 7 cases, in any combination",
+          "Harmony, voicing, raising (مەكتەپ → مەكتىپى) and elision",
+          "Flags uncertain choices instead of guessing silently"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { inflect, inflectNoun } from '@uyghurcommunity/grammar';\n\nconsole.log(inflect('كىتاب', { plural: true, possessor: '1pl', case: 'dative' }));\nconsole.log(inflect('مەكتەپ', { possessor: '3' }));\nconsole.log(inflect('ئوغۇل', { possessor: '1sg' }));\n\nconst guess = inflectNoun('سىلى', { case: 'dative' });\nconsole.log(guess.form, guess.uncertain.length > 0);"
+      },
+      "output": "كىتابلىرىمىزغا\nمەكتىپى\nئوغلۇم\nسىلىغا true",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-grammar",
+      "docs": "https://github.com/UyghurCommunity/uyghur-grammar#readme",
+      "playground": "grammar"
+    },
+    {
+      "id": "uyghur-intl",
+      "package": "@uyghurcommunity/intl",
+      "group": "language",
+      "version": "0.1.1",
+      "license": "MIT",
+      "environment": "both",
+      "dependencies": 1,
+      "title": {
+        "ug": "ئۇيغۇرچە تىل يەرلىكلەشتۈرۈش",
+        "en": "Uyghur Intl"
+      },
+      "summary": {
+        "ug": "ئەپلەر ئۈچۈن ICU ئۇچۇر فورماتى: قىستۇرۇلغان قىممەت توغرا قوشۇمچە ئالىدۇ، تىزىملىك «ۋە»، «ياكى» بىلەن ئۇلىنىدۇ، سانلار سۆز بىلەن يېزىلىدۇ.",
+        "en": "ICU message formatting for Uyghur apps: inserted values take the right suffix, lists use ۋە/ياكى, numbers can be spelled out."
+      },
+      "features": {
+        "ug": [
+          "`{x, noun, dative}`: قوشۇمچە قىستۇرۇلغان سۆزگە ماسلىشىدۇ",
+          "ئۇيغۇرچە تىزىملىك، سان سۆزلىرى ۋە تەرتىپ سانلار",
+          "لاتىنچە ئات ۋە مەنپىي سانلار ئۈچۈن bidi ئايرىش"
+        ],
+        "en": [
+          "`{x, noun, dative}`: the suffix follows the inserted word",
+          "Uyghur lists, number words and ordinals",
+          "Bidi isolation for Latin names and negative numbers"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { createIntl, spellNumber } from '@uyghurcommunity/intl';\n\nconst intl = createIntl({ messages: {\n  saved: '{folder, noun, dative} ساقلاندى',\n  trip: '{cities, list, dative} بارىمىز',\n} });\nconsole.log(intl.t('saved', { folder: 'رەسىملەر' }));\nconsole.log(intl.t('trip', { cities: ['قەشقەر', 'خوتەن', 'ئاقسۇ'] }));\nconsole.log(spellNumber(2026));"
+      },
+      "output": "رەسىملەرگە ساقلاندى\nقەشقەر، خوتەن ۋە ئاقسۇغا بارىمىز\nئىككى مىڭ يىگىرمە ئالتە",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-intl",
+      "docs": "https://github.com/UyghurCommunity/uyghur-intl#readme",
+      "playground": "intl"
+    },
+    {
+      "id": "uyghur-spell",
+      "package": "@uyghurcommunity/spell",
+      "group": "language",
+      "version": "0.1.0",
+      "license": "MIT",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە ئىملا",
+        "en": "Uyghur Spell"
+      },
+      "summary": {
+        "ug": "قوشۇمچىلىق سۆزلەرنى تونۇيدىغان، تۈزىتىش تەكلىپلىرىنى رەتلەيدىغان ئۇيغۇرچە ئىملا تەكشۈرگۈچ؛ تېكىستنى ئۆزلۈكىدىن ئۆزگەرتمەيدۇ.",
+        "en": "Uyghur spell checker with morphology-aware recognition, ranked suggestions and exact offsets; never rewrites text itself."
+      },
+      "features": {
+        "ug": [
+          "قوشۇمچىلارنى ئايرىپ، قوشۇمچە ئۇلانغان سۆزلەرنى تونۇيدۇ",
+          "ئوخشىشىپ كېتىدىغان ھەرپلەر ۋە سۆز چاستوتىسى بىلەن تەكلىپ رەتلەيدۇ",
+          "UTF-16 ئورنىنى بېرىدۇ؛ `applyCorrections()` تاللانغان تۈزىتىشنىلا قوللىنىدۇ"
+        ],
+        "en": [
+          "Recognises inflected words by stripping Uyghur suffixes",
+          "Ranks fixes with a confusable-letter model and word frequency",
+          "Reports UTF-16 offsets; `applyCorrections()` applies chosen edits"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { createSpellChecker, applyCorrections } from '@uyghurcommunity/spell';\nimport { loadWikiWordList } from '@uyghurcommunity/spell-lexicon-wiki';\n\nconst { words, frequencies } = await loadWikiWordList();\nconst spell = createSpellChecker({ words, frequencies });\nconst text = 'مەن مەكتەت كە باردىم';\nconst { issues } = spell.check(text);\nfor (const i of issues) console.log(i.original, '→', i.suggestions.map((s) => s.text));\n\nconst edits = issues.map((i) => ({ start: i.start, end: i.end, replacement: i.suggestions[0].text }));\nconsole.log(applyCorrections(text, edits));\nconsole.log(spell.isKnown('كىتابلىرىمىز'));"
+      },
+      "output": "مەكتەت → [ 'مەكتەپ', 'مەكتەب' ]\nمەن مەكتەپ كە باردىم\ntrue",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-spell",
+      "docs": "https://github.com/UyghurCommunity/uyghur-spell#readme",
+      "install": "npm install @uyghurcommunity/spell @uyghurcommunity/spell-lexicon-wiki"
+    },
+    {
+      "id": "uyghur-spell-lexicon-wiki",
+      "package": "@uyghurcommunity/spell-lexicon-wiki",
+      "group": "language",
+      "version": "0.1.0",
+      "license": "CC-BY-SA-4.0",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە ئىملا · ۋىكىپېدىيە سۆز تىزىملىكى",
+        "en": "Uyghur Spell · Wikipedia word list"
+      },
+      "summary": {
+        "ug": "ئۇيغۇرچە ۋىكىپېدىيەدىن ئېلىنغان 59,851 سۆزلۈك چاستوتا تىزىملىكى ۋە @uyghurcommunity/spell ئۈچۈن يۈكلىگۈچ.",
+        "en": "A 59,851-word frequency list from Uyghur Wikipedia, with a loader for @uyghurcommunity/spell."
+      },
+      "features": {
+        "ug": [
+          "سۆز ۋە سانى بار `TSV`، ئەڭ كۆپ ئۇچرايدىغىنى ئالدىدا، تەخمىنەن 1.2 MB",
+          "`loadWikiWordList()`: Node دا دىسكىدىن، توركۆرگۈدە `fetch` بىلەن ئوقۇيدۇ",
+          "سانلىق مەلۇمات CC BY-SA 4.0 ئىجازىتىدە، مەنبە ھۆججىتى بىلەن"
+        ],
+        "en": [
+          "Word<TAB>count `TSV`, most frequent first, about 1.2 MB",
+          "`loadWikiWordList()` reads from disk in Node, `fetch` in the browser",
+          "Data licensed CC BY-SA 4.0 with attribution file included"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { loadWikiWordList } from '@uyghurcommunity/spell-lexicon-wiki';\n\nconst { words, frequencies } = await loadWikiWordList();\nconsole.log(words.length);\nconsole.log(words.slice(0, 5).join(' '));\nconsole.log(frequencies.get('ئۇيغۇر'));"
+      },
+      "output": "59851\nۋە بىر بىلەن بۇ بولۇپ\n12010",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-spell/tree/main/packages/lexicon-wiki",
+      "docs": "https://github.com/UyghurCommunity/uyghur-spell/tree/main/packages/lexicon-wiki#readme"
+    },
+    {
+      "id": "uyghur-text",
+      "package": "@uyghurcommunity/text",
+      "group": "language",
+      "version": "0.3.0",
+      "license": "MIT",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە تېكىست قوراللىرى",
+        "en": "Uyghur Text"
+      },
+      "summary": {
+        "ug": "ئۇيغۇرچە Unicode قورالى: يېزىق تەھلىلى، سۆز ئايرىش، ئىختىيارىي تازىلاش ۋە ئەرەب، لاتىن، كىرىل يېزىقلىرى ئارا ئالماشتۇرۇش.",
+        "en": "Dependency-free Unicode toolkit for Uyghur: script analysis, tokenization, opt-in cleanup and Arabic/Latin/Cyrillic transliteration."
+      },
+      "features": {
+        "ug": [
+          "سۆز، جۈملە ۋە ھەرپ بويىچە ئايرىش، UTF-16 ئورنى بىلەن",
+          "نەشر نومۇرلۇق `UEY↔ULY` ۋە `UEY↔USY` يېزىق ئالماشتۇرۇش",
+          "تازىلاشنى ئالدىن كۆرىسىز؛ ھېچنەرسە ئۆزلۈكىدىن ئۆزگەرمەيدۇ"
+        ],
+        "en": [
+          "Word, sentence and grapheme tokenization with UTF-16 offsets",
+          "Versioned `UEY↔ULY` and `UEY↔USY` transliteration profiles",
+          "Opt-in cleanup previews; nothing is rewritten automatically"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { analyzeText, tokenizeWords, previewTransliteration } from '@uyghurcommunity/text';\n\nconst text = 'ئۇيغۇر تىلى گۈزەل تىل.';\nconst stats = analyzeText(text);\nconsole.log(stats.wordCount, stats.scripts.script);\n\nconst words = tokenizeWords(text).tokens.filter((t) => t.kind === 'word');\nconsole.log(words.map((t) => t.segment).join(' | '));\n\nconst latin = previewTransliteration('ئۇيغۇر تىلى', { from: 'arabic', to: 'latin', profile: 'uey-uly-v1' });\nconsole.log(latin.text);"
+      },
+      "output": "4 arabic\nئۇيغۇر | تىلى | گۈزەل | تىل\nuyghur tili",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-text",
+      "docs": "https://github.com/UyghurCommunity/uyghur-text#readme"
+    },
+    {
+      "id": "lughet-api",
+      "package": "@uyghurcommunity/lughet",
+      "group": "language",
+      "version": "0.2.0",
+      "license": "MIT",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "لۇغەت API",
+        "en": "Lughet API"
+      },
+      "summary": {
+        "ug": "500 ماددىلىق لايىھە سانلىق مەلۇمات بىلەن تورسىز ئىزدەش، سۆز تەكلىپى ۋە HTTP خېرىدارى بار لۇغەت SDK.",
+        "en": "Dependency-free Uyghur lexicon SDK: offline search and suggestions over a bundled 500-entry draft dataset, plus an HTTP client."
+      },
+      "features": {
+        "ug": [
+          "ئەرەب، لاتىن، كىرىل يېزىقى ۋە ئىنگلىزچە ئىزاھاتتىن ئىزدەش",
+          "باش قىسمىدىن تەكلىپ، بۈگۈنكى سۆز، تاسادىپىي ماددا ۋە ستاتىستىكا",
+          "تورسىز يەرلىك ماسلاشتۇرغۇچ ياكى HTTP API خېرىدارى"
+        ],
+        "en": [
+          "Search across Arabic, Latin, Cyrillic and English definitions",
+          "Prefix suggestions, word of the day, random entry and stats",
+          "Offline local adapter or `fetch` client for the HTTP API"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { createLocalLughet } from '@uyghurcommunity/lughet';\nimport { lexicon } from '@uyghurcommunity/lughet/data';\n\nconst dictionary = createLocalLughet(lexicon);\nconst { data } = dictionary.search('سۇ', { limit: 3 });\nfor (const entry of data) console.log(entry.word, entry.latin, '—', entry.definition);\n\nconsole.log(dictionary.suggest('sa', { limit: 3 }).data.map((s) => s.word));\nconsole.log(dictionary.stats().data.totalEntries);"
+      },
+      "output": "سۇ su — Water, the liquid people drink.\n[ 'سالام', 'ساقال', 'سامساق' ]\n500",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/lughet-api",
+      "docs": "https://github.com/UyghurCommunity/lughet-api#readme"
+    },
+    {
+      "id": "uyghur-ui",
+      "package": "@uyghurcommunity/ui",
+      "group": "interface",
+      "version": "0.4.0",
+      "license": "MIT",
+      "environment": "browser",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە UI",
+        "en": "Uyghur UI"
+      },
+      "summary": {
+        "ug": "رامكىغا تايانمايدىغان ئۇيغۇرچە RTL CSS بۆلەكلىرى، JS كونتروللىرى، 110 SVG سىنبەلگە، ئۇسلۇبلار ۋە شەرقىي تۈركىستان خەرىتىسى.",
+        "en": "Framework-independent Uyghur RTL CSS components, native JS controllers, 110 SVG icons, themes and an East Turkistan map."
+      },
+      "features": {
+        "ug": [
+          "110 سىزىقلىق سىنبەلگە؛ 63 مەدەنىيەت سىنبەلگىسىنىڭ رەڭلىك نۇسخىسىمۇ بار",
+          "كۆزنەك، بەتكۈچ، فورما تەكشۈرۈش ۋە قىسقا ئەسكەرتمە كونتروللىرى",
+          "دوپپا، ئەتلەس، قۇملۇق، ساپال ئۇسلۇبلىرى ۋە CSS چىقىرىش"
+        ],
+        "en": [
+          "110 outline icons; 63 cultural icons also have color variants",
+          "Native controllers: `dialog`, tabs, form validation, toasts",
+          "Theme presets: doppa, atlas, desert, ceramic with CSS export"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import '@uyghurcommunity/ui/styles.css';\nimport { bindDialog, iconSVG, findIcons } from '@uyghurcommunity/ui';\n\nconsole.log(findIcons('راۋاب')); // ['rawap']\ndocument.querySelector('#icon').innerHTML =\n  iconSVG('dutar', { size: 48, variant: 'color', label: 'دۇتار' });\n\nconst settings = bindDialog(document.querySelector('#settings'), {\n  trigger: document.querySelector('#open'),\n});\n// settings.open(); settings.close(); settings.destroy();"
+      },
+      "output": "Console: ['rawap']. The #icon span received an SVG labelled دۇتار; clicking #open opened the dialog and its data-ug-close button closed it. No page errors.",
+      "verification": "executed-in-chromium",
+      "source": "https://github.com/UyghurCommunity/uyghur-ui",
+      "docs": "https://uyghurcommunity.github.io/uyghur-ui/guide/en/introduction.html"
+    },
+    {
+      "id": "uyghur-ui-react",
+      "package": "@uyghurcommunity/ui-react",
+      "group": "interface",
+      "version": "0.4.0",
+      "license": "MIT",
+      "environment": "browser",
+      "dependencies": 0,
+      "peerDependencies": [
+        "react",
+        "react-dom",
+        "@uyghurcommunity/ui"
+      ],
+      "title": {
+        "ug": "ئۇيغۇرچە UI · React",
+        "en": "Uyghur UI React"
+      },
+      "summary": {
+        "ug": "ئۇيغۇرچە UI ئۈچۈن React 18/19 بۆلەكلىرى: Button، Icon، Dialog، Tabs، UyghurInput ۋە Interaction.",
+        "en": "Optional React 18/19 wrappers for Uyghur UI: Button, Icon, Dialog, Tabs, UyghurInput and Interaction."
+      },
+      "features": {
+        "ug": [
+          "ئالتە بۆلەك: `Button`، `Icon`، `Dialog`، `Tabs`، `UyghurInput`، `Interaction`",
+          "كونتروللار ئورۇنلاشقاندىن كېيىن باغلىنىدۇ، چىقىرىلغاندا تازىلىنىدۇ",
+          "`UyghurInput`: ئېكران كۇنۇپكا تاختىسى ۋە ئالدىن كۆرۈلىدىغان تازىلاش"
+        ],
+        "en": [
+          "Six components: `Button`, `Icon`, `Dialog`, `Tabs`, `UyghurInput`, `Interaction`",
+          "Controllers bind after mount and clean up on unmount",
+          "`UyghurInput`: virtual keyboard and explicit cleanup preview/apply"
+        ]
+      },
+      "example": {
+        "language": "jsx",
+        "code": "import { useState } from 'react';\nimport '@uyghurcommunity/ui/styles.css';\nimport { Button, Dialog, Icon, UyghurInput } from '@uyghurcommunity/ui-react';\nexport function Welcome() {\n  const [open, setOpen] = useState(false);\n  return (<main className=\"ug-ui\" lang=\"ug\" dir=\"rtl\">\n    <Button onClick={() => setOpen(true)}><Icon name=\"dutar\" /> باشلاڭ</Button>\n    <Dialog open={open} onOpenChange={setOpen} aria-label=\"يېزىش\">\n      <UyghurInput defaultValue=\"ئۇيغۇرچە\" onChange={(value) => console.log(value)} />\n    </Dialog>\n  </main>);\n}"
+      },
+      "output": "Rendered with React 18.3.1 (bundled by esbuild). Clicking the button opened the <dialog>; the textarea held ئۇيغۇرچە, the button contained the dutar SVG, and typing called onChange with the textarea value on each edit. No page errors.",
+      "verification": "executed-in-chromium",
+      "source": "https://github.com/UyghurCommunity/uyghur-ui/tree/main/packages/react",
+      "docs": "https://github.com/UyghurCommunity/uyghur-ui/tree/main/packages/react#readme",
+      "install": "npm install @uyghurcommunity/ui-react @uyghurcommunity/ui react react-dom"
+    },
+    {
+      "id": "uyghur-keyboard",
+      "package": "@uyghurcommunity/keyboard",
+      "group": "interface",
+      "version": "0.2.0",
+      "license": "MIT",
+      "environment": "browser",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە كۇنۇپكا تاختىسى",
+        "en": "Uyghur Keyboard"
+      },
+      "summary": {
+        "ug": "باشقا بوغچىغا تايانمايدىغان، قولاي ئىشلىتىلىدىغان ئۇيغۇرچە ئېكران كۇنۇپكا تاختىسى ۋە Web Component.",
+        "en": "Dependency-free, accessible on-screen Uyghur keyboard and Web Component for Arabic, Latin and Cyrillic input."
+      },
+      "features": {
+        "ug": [
+          "تۆت ئورۇنلاشتۇرۇش: `phonetic`، `uey-desktop`، `uly` (لاتىن)، `usy` (كىرىل)",
+          "`/element` ئارقىلىق `<uyghur-keyboard>` Web Component",
+          "ئىختىيارىي ئاپتوماتىك ھەمزە؛ فىزىكىلىق كۇنۇپكا ماسلاشتۇرۇش ئەسلىدە تاقاق"
+        ],
+        "en": [
+          "Four layouts: `phonetic`, `uey-desktop`, `uly` (Latin), `usy` (Cyrillic)",
+          "`<uyghur-keyboard>` Web Component via the `/element` export",
+          "Optional auto-hamza; physical key mapping is off by default"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { createKeyboard } from '@uyghurcommunity/keyboard';\n\nconst input = document.querySelector('#message'); // a <textarea>\nconst keyboard = createKeyboard(input, { layout: 'uey-desktop', autoHamza: true });\n\nkeyboard.element.addEventListener('uyghur-input', ({ detail }) => {\n  console.log(detail.value);\n});\nkeyboard.insert('سالام');\n// On unmount: keyboard.destroy();"
+      },
+      "output": "Console: سالام. Textarea value became \"سالام\", its dir was set to \"rtl\", and 50 key buttons rendered after the textarea. No page errors.",
+      "verification": "executed-in-chromium",
+      "source": "https://github.com/UyghurCommunity/uyghur-keyboard",
+      "docs": "https://github.com/UyghurCommunity/uyghur-keyboard#readme"
+    },
+    {
+      "id": "uyghur-starters",
+      "package": "@uyghurcommunity/create",
+      "group": "tools",
+      "version": "0.2.0",
+      "license": "MIT",
+      "environment": "cli",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە باشلاش قېلىپلىرى",
+        "en": "Uyghur Starters"
+      },
+      "summary": {
+        "ug": "تۆت ئۇيغۇرچە RTL تور بېكەت قېلىپى ياكى ئالتە UI بۆلىكىنى يېڭى مۇندەرىجىگە كۆچۈرىدىغان تورسىز CLI.",
+        "en": "Offline CLI that copies one of four Uyghur RTL website starters or six standalone UI blocks into a new folder."
+      },
+      "features": {
+        "ug": [
+          "تۆت قېلىپ: `blog`، `docs`، `portfolio`، `community`",
+          "ئالتە UI بۆلىكى: `writing-field`، `dialog`، `combobox`، `dropdown` قاتارلىقلار",
+          "تور، قاچىلاش ياكى shell بۇيرۇقى يوق؛ بار مۇندەرىجىنى ئۈستىگە يازمايدۇ"
+        ],
+        "en": [
+          "Four starters: `blog`, `docs`, `portfolio`, `community`",
+          "Six UI blocks: `writing-field`, `dialog`, `combobox`, `dropdown`, more",
+          "No network, install or shell commands; refuses existing folders"
+        ]
+      },
+      "example": {
+        "language": "sh",
+        "code": "npx @uyghurcommunity/create --list\nnpx @uyghurcommunity/create --template blog --dir ./my-site\ncd my-site && node server.mjs"
+      },
+      "output": "blog\ndocs\nportfolio\ncommunity\nCreated blog at <cwd>/my-site\n\nNext: open the new directory and run:\n  node server.mjs\n\nThen visit the printed local address. Edit data.json and README.md to make it yours.\nھۆججەتلەر تەييار. ئۈلگە مەزمۇننى ئۆز مەزمۇنىڭىز بىلەن ئالماشتۇرۇڭ.\nPreview: http://127.0.0.1:4173",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-starters",
+      "docs": "https://github.com/UyghurCommunity/uyghur-starters#readme",
+      "install": "npx @uyghurcommunity/create --template blog --dir ./my-site"
+    },
+    {
+      "id": "uyghur-ai-eval",
+      "package": "@uyghurcommunity/ai-eval",
+      "group": "tools",
+      "version": "0.1.0",
+      "license": "MIT",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە AI باھالاش",
+        "en": "Uyghur AI Eval"
+      },
+      "summary": {
+        "ug": "ئۇيغۇرچە AI جاۋابلىرىنى JSONL دىن تورسىز باھالايدىغان قورال، 40 لايىھە سوئال ۋە ug-eval CLI.",
+        "en": "Offline scorer and 40-task draft dataset for evaluating Uyghur AI responses from JSONL, with a ug-eval CLI."
+      },
+      "features": {
+        "ug": [
+          "40 لايىھە سوئال: 32 سى ئاپتوماتىك، 8 ى ئادەم تەكشۈرۈشى ئۈچۈن",
+          "`JSONL` نى تورسىز باھالايدۇ؛ JSON ۋە Markdown دوكلات",
+          "`ug-eval` CLI: `validate`، `tasks`، `sample` ۋە `score` بۇيرۇقلىرى"
+        ],
+        "en": [
+          "40 draft `tasks`: 32 auto-scored, 8 left for human review",
+          "Scores `JSONL` offline; JSON and Markdown reports",
+          "`ug-eval` CLI: `validate`, `tasks`, `sample` and `score` commands"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { evaluate, parseJSONL, validateDataset } from '@uyghurcommunity/ai-eval';\nimport dataset from '@uyghurcommunity/ai-eval/dataset' with { type: 'json' };\n\nconsole.log(validateDataset(dataset).valid);\n\nconst predictions = parseJSONL([\n  '{\"id\":\"copy-01\",\"response\":\"ئۇيغۇر\"}',\n  '{\"id\":\"copy-03\",\"response\":\"ئەتلەس\"}',\n].join('\\n'));\nconst report = evaluate(dataset, predictions, { label: 'Demo' });\nconsole.log(report.automatic);"
+      },
+      "output": "true\n{ correct: 2, total: 32, answered: 2, missing: 30, accuracy: 0.0625 }",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-ai-eval",
+      "docs": "https://github.com/UyghurCommunity/uyghur-ai-eval#readme"
+    },
+    {
+      "id": "doppa-kit",
+      "package": "@uyghurcommunity/doppa",
+      "group": "culture",
+      "version": "0.1.0",
+      "license": "MIT",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "دوپپا قوراللىرى",
+        "en": "Doppa Kit"
+      },
+      "summary": {
+        "ug": "دوپپىدىن ئىلھاملانغان Canvas كەشتىسى ۋە ئۇرۇق (seed) بويىچە ھاسىل بولىدىغان SVG رەخت نەقىشلىرى.",
+        "en": "Interactive doppa-inspired Canvas embroidery plus deterministic, seeded SVG textile patterns."
+      },
+      "features": {
+        "ug": [
+          "سۆرەپ ئايلاندۇرغىلى بولىدىغان Canvas دوپپا: بادام، ئەتلەس ۋە ئالتۇن رەڭلەر",
+          "ئۇرۇق بويىچە SVG نەقىشلەر (بادام، ئەتلەس، گۈل)؛ Node دىمۇ ئىشلەيدۇ",
+          "كۇنۇپكا كونتروللى، ھەرىكەتنى ئازايتىش ۋە `toSVG()` چىقىرىش"
+        ],
+        "en": [
+          "Draggable Canvas doppa with badam, atlas and golden palettes",
+          "Seeded SVG patterns (almond, atlas, rosette) that run in Node too",
+          "Keyboard controls, reduced-motion support and `toSVG()` export"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { createDoppa, createPattern } from '@uyghurcommunity/doppa';\n\nconst canvas = document.querySelector('#doppa'); // give it a CSS width and height\nconst doppa = createDoppa(canvas, { palette: 'atlas' });\ndoppa.rotate(0.4, 0.1);\nconsole.log(doppa.getState().palette);\n\nconst svg = createPattern({ type: 'rosette', width: 256, height: 256, seed: 7 });\ndocument.querySelector('#tile').innerHTML = svg;\n// On unmount: doppa.destroy();"
+      },
+      "output": "Console: atlas. Canvas rendered (backing width 400 for a 400px CSS width at DPR 1); #tile received an 8,876-character rosette <svg>. No page errors.",
+      "verification": "executed-in-chromium",
+      "source": "https://github.com/UyghurCommunity/doppa-kit",
+      "docs": "https://github.com/UyghurCommunity/doppa-kit#readme"
+    }
+  ]
+}
