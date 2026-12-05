@@ -22,7 +22,7 @@ export function validateCatalog(catalog) {
     if (project.docsEnglish !== undefined && !isWebURL(project.docsEnglish)) errors.push(`${project.id}: invalid English documentation URL.`);
     if (project.package) {
       if (!project.package.startsWith('@uyghurcommunity/')) errors.push(`${project.id}: package must use the community scope.`);
-      if (!isWebURL(project.archive)) errors.push(`${project.id}: GitHub release archive is required.`);
+      if (catalog.registryStatus !== 'published' && !isWebURL(project.archive)) errors.push(`${project.id}: GitHub release archive is required.`);
     }
     if (!Array.isArray(project.tags) || project.tags.some((tag) => typeof tag !== 'string')) errors.push(`${project.id}: tags must be strings.`);
   }
@@ -38,7 +38,7 @@ export function validateCatalog(catalog) {
     if (typeof extra.package !== 'string' || !/^@uyghurcommunity\/[a-z0-9][a-z0-9.-]*$/.test(extra.package)) errors.push(`${extra.id}: package must use the community scope.`);
     if (packages.has(extra.package)) errors.push(`Duplicate package name ${extra.package}.`);
     packages.add(extra.package);
-    try { buildInstallCommand(extra); } catch { errors.push(`${extra.id}: invalid matching release archive.`); }
+    try { buildInstallCommand(extra, { registryStatus: catalog.registryStatus }); } catch { errors.push(`${extra.id}: invalid matching release archive.`); }
   }
   return { valid: errors.length === 0, errors };
 }
@@ -56,7 +56,16 @@ export function filterProjects(projects, { query = '', category = 'all' } = {}) 
     return terms.every((term) => text.includes(term));
   });
 }
-export function buildInstallCommand(project) {
+/**
+ * The install command for a package. Once the packages are on npm
+ * (registryStatus "published") it is the plain registry command; before
+ * that, a pinned UyghurCommunity GitHub release archive.
+ */
+export function buildInstallCommand(project, { registryStatus = 'pending' } = {}) {
+  if (registryStatus === 'published') {
+    if (typeof project?.package !== 'string' || !/^@uyghurcommunity\/[a-z0-9][a-z0-9.-]*$/.test(project.package)) throw new Error('Choose a package in the @uyghurcommunity scope.');
+    return `npm install ${project.package}`;
+  }
   if (!project?.package || !isWebURL(project.archive)) throw new Error('Choose an installable project with a valid release archive.');
   const repository = project.repository ?? project.id;
   if (typeof repository !== 'string' || !/^[a-z0-9][a-z0-9.-]*$/.test(repository)) throw new Error('Install repository must be a project slug.');

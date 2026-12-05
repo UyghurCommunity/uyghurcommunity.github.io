@@ -81,8 +81,8 @@ test('application loads ten cards, eight release packages, and honest registry s
   const app = await harness();
   assert.equal(app.nodes.get('project-grid').children.length, 10);
   assert.equal(app.nodes.get('package-select').children.length, 8);
-  assert.match(app.nodes.get('install-command').textContent, /doppa-kit\/archive\/refs\/tags\/v0.1.0/);
-  assert.equal(app.nodes.get('registry-note').hidden, false);
+  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/doppa');
+  assert.equal(app.nodes.get('registry-note').hidden, true);
   assert.equal(app.nodes.get('project-count').textContent, '10');
   assert.equal(app.nodes.get('package-count').textContent, '8');
 });
@@ -110,7 +110,7 @@ test('language and appearance toggles persist without losing package choice', as
   assert.equal(app.root.lang, 'en');
   assert.equal(app.root.dir, 'ltr');
   assert.equal(app.storage.get('ug-community-language'), 'en');
-  assert.match(app.nodes.get('install-command').textContent, /lughet-api\/archive/);
+  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/lughet');
   await app.nodes.get('theme-toggle').emit('click');
   assert.equal(app.root.dataset.theme, 'light');
   assert.equal(app.storage.get('ug-community-theme'), 'light');
@@ -194,12 +194,11 @@ test('new projects are searchable and new release package choices survive langua
   const select = app.nodes.get('package-select');
   select.children.forEach((option) => { option.selected = option.value === 'uyghur-starters'; });
   await select.emit('change');
-  const archive = catalog.projects.find((project) => project.id === 'uyghur-starters').archive;
-  assert.equal(app.nodes.get('install-command').textContent, 'npm install ' + archive);
+  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/create');
   await app.nodes.get('language-toggle').emit('click');
-  assert.equal(app.nodes.get('install-command').textContent, 'npm install ' + archive);
+  assert.equal(app.nodes.get('install-command').textContent, 'npm install @uyghurcommunity/create');
   await app.nodes.get('copy-command').emit('click');
-  assert.equal(app.copied[0], 'npm install ' + archive);
+  assert.equal(app.copied[0], 'npm install @uyghurcommunity/create');
   await app.nodes.get('clear-filters').emit('click');
   assert.equal(app.nodes.get('project-grid').children.length, 10);
   assert.equal(app.nodes.get('package-count').textContent, '8');
@@ -216,7 +215,7 @@ test('cultural and map searches expose UI 0.4.0 and its current release in both 
   const select = app.nodes.get('package-select');
   select.children.forEach((option) => { option.selected = option.value === 'uyghur-ui'; });
   await select.emit('change');
-  const command = 'npm install https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-0.4.0.tgz';
+  const command = 'npm install @uyghurcommunity/ui';
   assert.equal(app.nodes.get('install-command').textContent, command);
   await app.nodes.get('language-toggle').emit('click');
   assert.equal(app.nodes.get('project-grid').children.length, 1);
@@ -259,7 +258,7 @@ test('React is an eighth install choice from the UI repository and survives lang
   const app = await harness(), select = app.nodes.get('package-select');
   assert.equal(select.children.length, 8);
   select.children.forEach((option) => { option.selected = option.value === 'uyghur-ui-react'; }); await select.emit('change');
-  const command = 'npm install https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-react-0.4.0.tgz';
+  const command = 'npm install @uyghurcommunity/ui-react';
   assert.equal(app.nodes.get('install-command').textContent, command);
   await app.nodes.get('language-toggle').emit('click'); assert.equal(select.value, 'uyghur-ui-react'); assert.equal(app.nodes.get('install-command').textContent, command);
   await app.nodes.get('copy-command').emit('click'); assert.equal(app.copied[0], command);
