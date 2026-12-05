@@ -492,6 +492,38 @@
       "source": "https://github.com/UyghurCommunity/uyghur-grammar",
       "docs": "https://github.com/UyghurCommunity/uyghur-grammar#readme",
       "releases": "https://github.com/UyghurCommunity/uyghur-grammar/releases"
+    },
+    {
+      "id": "uyghur-intl",
+      "title": {
+        "ug": "ئۇيغۇرچە تىل يەرلىكلەشتۈرۈش",
+        "en": "Uyghur Intl"
+      },
+      "description": {
+        "ug": "ئەپ ئۇچۇرلىرىغا قىستۇرۇلغان سۆزلەرگە توغرا قوشۇمچە ئۇلايدۇ، تىزىملىكنى ئۇيغۇرچە ئۇلايدۇ ۋە سانلارنى سۆز بىلەن يازىدۇ. ICU ئۇچۇر فورماتى بىلەن ماسلىشىدۇ.",
+        "en": "Message formatting for Uyghur apps: inserted values take the right suffix, lists are joined with ۋە/ياكى, and numbers can be written as words. Uses ICU message syntax."
+      },
+      "category": "language",
+      "type": {
+        "ug": "JavaScript كۈتۈپخانىسى",
+        "en": "JavaScript library"
+      },
+      "status": {
+        "ug": "v0.1.0 · مۇتەخەسسىس تەكشۈرمىگەن",
+        "en": "v0.1.0 · Not expert-reviewed"
+      },
+      "package": "@uyghurcommunity/intl",
+      "tags": [
+        "i18n",
+        "localization",
+        "messageformat",
+        "ICU",
+        "npm",
+        "يەرلىكلەشتۈرۈش"
+      ],
+      "source": "https://github.com/UyghurCommunity/uyghur-intl",
+      "docs": "https://github.com/UyghurCommunity/uyghur-intl#readme",
+      "releases": "https://github.com/UyghurCommunity/uyghur-intl/releases"
     }
   ],
   "additionalPackages": [

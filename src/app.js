@@ -76,7 +76,7 @@ function projectLink(url, text, className) {
 }
 function renderProjects() {
   const projects = filterProjects(catalog.projects, { query: $('project-search').value, category: activeCategory });
-  const symbols = { doppa: '✧', 'doppa-kit': '✳', 'uyghur-keyboard': '⌨', 'lughet-api': '⌕', 'uyghur-rtl-lab': '↔', 'uyghur-ai-eval': '✓', 'uyghur-ui': '▦', 'doppa-studio': '◈', 'uyghur-text': 'Aa', 'uyghur-starters': '▱', 'uyghur-spell': '✎', 'uyghur-grammar': '∴' };
+  const symbols = { doppa: '✧', 'doppa-kit': '✳', 'uyghur-keyboard': '⌨', 'lughet-api': '⌕', 'uyghur-rtl-lab': '↔', 'uyghur-ai-eval': '✓', 'uyghur-ui': '▦', 'doppa-studio': '◈', 'uyghur-text': 'Aa', 'uyghur-starters': '▱', 'uyghur-spell': '✎', 'uyghur-grammar': '∴', 'uyghur-intl': '⇄' };
   const fragment = document.createDocumentFragment();
   projects.forEach((project) => {
     const card = element('article', undefined, `project-card project-${project.category}`);
