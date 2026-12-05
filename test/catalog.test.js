@@ -9,7 +9,7 @@ test('catalog describes ten projects and eight package artifacts without claimin
   assert.deepEqual(catalog.projects.map((project) => project.id), ['doppa', 'doppa-kit', 'uyghur-keyboard', 'lughet-api', 'uyghur-rtl-lab', 'uyghur-ai-eval', 'uyghur-ui', 'doppa-studio', 'uyghur-text', 'uyghur-starters']);
   assert.equal(catalog.projects.filter((project) => project.package).length, 7);
   assert.equal(installablePackages(catalog).length, 8);
-  assert.equal(catalog.registryStatus, 'pending');
+  assert.equal(catalog.registryStatus, 'published');
   for (const project of catalog.projects) {
     assert.equal(new URL(project.source).pathname, `/UyghurCommunity/${project.id}`);
     assert.equal(new URL(project.demo).pathname, project.id === 'uyghur-ui' ? '/uyghur-ui/lab.html' : `/${project.id}/`);
@@ -68,7 +68,8 @@ test('additional React artifact uses the UI repository and is separate from the 
 });
 
 test('additional artifact validation rejects duplicate IDs, missing bilingual labels and unsafe repository/archive mappings', () => {
-  const invalid = (change) => { const candidate = structuredClone(catalog); change(candidate.additionalPackages[0], candidate); assert.equal(validateCatalog(candidate).valid, false); };
+  // Archive mappings are only used while npm publication is pending, so check them in that mode.
+  const invalid = (change) => { const candidate = structuredClone(catalog); candidate.registryStatus = 'pending'; change(candidate.additionalPackages[0], candidate); assert.equal(validateCatalog(candidate).valid, false); };
   invalid((extra) => { extra.id = 'uyghur-ui'; });
   invalid((extra, candidate) => { candidate.additionalPackages.push(structuredClone(extra)); });
   invalid((extra) => { extra.repository = '../uyghur-ui'; });
@@ -148,4 +149,15 @@ test('new release assets match repository, package name and pinned version', () 
   assert.throws(() => buildInstallCommand({...ui,archive:ui.archive.replace('https:','http:')}));
   assert.throws(() => buildInstallCommand({...ui,archive:ui.archive + '?download=1'}));
   assert.equal(catalog.projects.find((project) => project.id === 'doppa-studio').package, undefined);
+});
+
+test('published registry status installs every package by name from npm', () => {
+  for (const project of installablePackages(catalog)) {
+    assert.equal(buildInstallCommand(project, { registryStatus: 'published' }), `npm install ${project.package}`);
+  }
+  assert.throws(() => buildInstallCommand({ package: 'left-pad' }, { registryStatus: 'published' }));
+  assert.throws(() => buildInstallCommand({ package: '@uyghurcommunity/ui; rm -rf /' }, { registryStatus: 'published' }));
+  const withoutArchives = { ...catalog, projects: catalog.projects.map(({ archive, ...project }) => project), additionalPackages: catalog.additionalPackages.map(({ archive, ...extra }) => extra) };
+  assert.equal(validateCatalog(withoutArchives).valid, true);
+  assert.equal(validateCatalog({ ...withoutArchives, registryStatus: 'pending' }).valid, false);
 });

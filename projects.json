@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "dictionaryApiBase": "https://uyghurcommunity-lughet-api.vercel.app",
-  "registryStatus": "pending",
+  "registryStatus": "published",
   "categories": {
     "all": {
       "ug": "ھەممىسى",
@@ -117,8 +117,8 @@
         "en": "Web component + library"
       },
       "status": {
-        "ug": "v0.1",
-        "en": "v0.1"
+        "ug": "v0.2",
+        "en": "v0.2"
       },
       "package": "@uyghurcommunity/keyboard",
       "archive": "https://github.com/UyghurCommunity/uyghur-keyboard/archive/refs/tags/v0.1.1.tar.gz",
@@ -372,8 +372,8 @@
         "en": "Text workbench + library"
       },
       "status": {
-        "ug": "v0.1.0",
-        "en": "v0.1.0"
+        "ug": "v0.3.0",
+        "en": "v0.3.0"
       },
       "package": "@uyghurcommunity/text",
       "archive": "https://github.com/UyghurCommunity/uyghur-text/releases/download/v0.1.0/uyghurcommunity-text-0.1.0.tgz",
