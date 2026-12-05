@@ -1,0 +1,87 @@
+/* Icons from @uyghurcommunity/ui (assets/vendor/ui-icons), drawn as CSS masks so
+   they take the current text colour in light and dark mode. No emoji or arrow characters. */
+.ic {
+  display:inline-block; flex:none;
+  width:1em; height:1em; vertical-align:-.15em;
+  background-color:currentColor;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+}
+.ic-external-link { -webkit-mask-image:url(vendor/ui-icons/external-link.svg); mask-image:url(vendor/ui-icons/external-link.svg); }
+.ic-check { -webkit-mask-image:url(vendor/ui-icons/check.svg); mask-image:url(vendor/ui-icons/check.svg); }
+.ic-check-circle { -webkit-mask-image:url(vendor/ui-icons/check-circle.svg); mask-image:url(vendor/ui-icons/check-circle.svg); }
+.ic-search { -webkit-mask-image:url(vendor/ui-icons/search.svg); mask-image:url(vendor/ui-icons/search.svg); }
+.ic-undo { -webkit-mask-image:url(vendor/ui-icons/undo.svg); mask-image:url(vendor/ui-icons/undo.svg); }
+.ic-arrow-left { -webkit-mask-image:url(vendor/ui-icons/arrow-left.svg); mask-image:url(vendor/ui-icons/arrow-left.svg); }
+.ic-arrow-right { -webkit-mask-image:url(vendor/ui-icons/arrow-right.svg); mask-image:url(vendor/ui-icons/arrow-right.svg); }
+.ic-arrow-down { -webkit-mask-image:url(vendor/ui-icons/arrow-down.svg); mask-image:url(vendor/ui-icons/arrow-down.svg); }
+.ic-play { -webkit-mask-image:url(vendor/ui-icons/play.svg); mask-image:url(vendor/ui-icons/play.svg); }
+.ic-pause { -webkit-mask-image:url(vendor/ui-icons/pause.svg); mask-image:url(vendor/ui-icons/pause.svg); }
+.ic-sun { -webkit-mask-image:url(vendor/ui-icons/sun.svg); mask-image:url(vendor/ui-icons/sun.svg); }
+.ic-moon { -webkit-mask-image:url(vendor/ui-icons/moon.svg); mask-image:url(vendor/ui-icons/moon.svg); }
+.ic-star-eight { -webkit-mask-image:url(vendor/ui-icons/star-eight.svg); mask-image:url(vendor/ui-icons/star-eight.svg); }
+.ic-code { -webkit-mask-image:url(vendor/ui-icons/code.svg); mask-image:url(vendor/ui-icons/code.svg); }
+.ic-keyboard { -webkit-mask-image:url(vendor/ui-icons/keyboard.svg); mask-image:url(vendor/ui-icons/keyboard.svg); }
+.ic-book { -webkit-mask-image:url(vendor/ui-icons/book.svg); mask-image:url(vendor/ui-icons/book.svg); }
+.ic-direction-rtl { -webkit-mask-image:url(vendor/ui-icons/direction-rtl.svg); mask-image:url(vendor/ui-icons/direction-rtl.svg); }
+.ic-globe { -webkit-mask-image:url(vendor/ui-icons/globe.svg); mask-image:url(vendor/ui-icons/globe.svg); }
+.ic-edit { -webkit-mask-image:url(vendor/ui-icons/edit.svg); mask-image:url(vendor/ui-icons/edit.svg); }
+.ic-copy { -webkit-mask-image:url(vendor/ui-icons/copy.svg); mask-image:url(vendor/ui-icons/copy.svg); }
+
+/* "Becomes" between Uyghur words (مەكتەپ → مەكتىپى) sits inside a right-to-left run,
+   so it always points left, in reading order. */
+.ic-becomes { -webkit-mask-image:url(vendor/ui-icons/arrow-left.svg); mask-image:url(vendor/ui-icons/arrow-left.svg); margin-inline:.25em; }
+/* Forward arrows follow the page direction. */
+html[dir=rtl] .ic-next { -webkit-mask-image:url(vendor/ui-icons/arrow-left.svg); mask-image:url(vendor/ui-icons/arrow-left.svg); }
+html[dir=ltr] .ic-next { -webkit-mask-image:url(vendor/ui-icons/arrow-right.svg); mask-image:url(vendor/ui-icons/arrow-right.svg); }
+/* The theme button shows where it will take you. */
+:root[data-theme=dark] .ic-theme { -webkit-mask-image:url(vendor/ui-icons/sun.svg); mask-image:url(vendor/ui-icons/sun.svg); }
+:root[data-theme=light] .ic-theme { -webkit-mask-image:url(vendor/ui-icons/moon.svg); mask-image:url(vendor/ui-icons/moon.svg); }
+
+/* Links that leave the site, and buttons with a direction, get their icon from CSS,
+   because their text is replaced when the language changes. */
+.ext::after, .release-link::after, .with-next::after, .with-undo::before, .pkg-try::after, .is-ok::before {
+  content:""; display:inline-block; flex:none; width:.9em; height:.9em; vertical-align:-.1em;
+  background-color:currentColor;
+  -webkit-mask:center/contain no-repeat; mask:center/contain no-repeat;
+}
+.ext::after, .release-link::after { margin-inline-start:.4em; -webkit-mask-image:url(vendor/ui-icons/external-link.svg); mask-image:url(vendor/ui-icons/external-link.svg); }
+.with-next::after { margin-inline-start:.55em; }
+html[dir=rtl] .with-next::after { -webkit-mask-image:url(vendor/ui-icons/arrow-left.svg); mask-image:url(vendor/ui-icons/arrow-left.svg); }
+html[dir=ltr] .with-next::after { -webkit-mask-image:url(vendor/ui-icons/arrow-right.svg); mask-image:url(vendor/ui-icons/arrow-right.svg); }
+.with-undo::before { margin-inline-end:.45em; -webkit-mask-image:url(vendor/ui-icons/undo.svg); mask-image:url(vendor/ui-icons/undo.svg); }
+.pkg-try::after { margin-inline-start:.45em; -webkit-mask-image:url(vendor/ui-icons/arrow-down.svg); mask-image:url(vendor/ui-icons/arrow-down.svg); }
+.is-ok::before { margin-inline-end:.35em; -webkit-mask-image:url(vendor/ui-icons/check.svg); mask-image:url(vendor/ui-icons/check.svg); }
+
+/* Colour cultural icons */
+.ic-color { display:inline-block; width:1.6em; height:1.6em; flex:none; vertical-align:middle; }
+.section-icon { display:block; width:42px; height:42px; margin-bottom:14px; filter:drop-shadow(0 6px 14px rgb(0 0 0 / .25)); }
+
+/* The icon band: every colour icon, in two drifting rows */
+.icon-band { padding:70px 0 20px; overflow:hidden; }
+.icon-band-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px 40px; flex-wrap:wrap; margin-bottom:26px; }
+.icon-band-head h2 { font-size:clamp(26px,3vw,40px); line-height:1.6; font-weight:normal; }
+.icon-band-head > p { max-width:560px; font-size:14px; color:var(--muted); line-height:2; }
+.icon-band-head a { color:var(--gold); }
+.icon-band-rows { display:grid; gap:12px; mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+.icon-row { overflow:hidden; direction:ltr; }
+.icon-lane { display:flex; width:max-content; animation:icon-drift 90s linear infinite; }
+.icon-row-2 .icon-lane { animation-direction:reverse; animation-duration:110s; }
+.icon-band-rows:hover .icon-lane, .icon-band-rows:focus-within .icon-lane { animation-play-state:paused; }
+@keyframes icon-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.icon-track { display:flex; gap:12px; padding-inline-end:12px; margin:0; }
+.icon-chip {
+  display:flex; align-items:center; gap:10px; white-space:nowrap;
+  padding:8px 16px 8px 10px; border:1px solid var(--line); border-radius:40px;
+  background:var(--panel); color:var(--text); font-size:14px; direction:rtl;
+  transition:border-color .2s, transform .2s, background .2s;
+}
+html[dir=ltr] .icon-chip { direction:ltr; padding:8px 10px 8px 16px; }
+.icon-chip img { width:40px; height:40px; border-radius:50%; background:color-mix(in srgb,var(--gold) 10%,var(--ink)); padding:4px; }
+.icon-chip:hover, .icon-chip:focus-visible { border-color:var(--gold); background:var(--raised); transform:translateY(-2px); }
+/* Without motion, the rows simply scroll sideways. */
+.icon-band-rows.is-still .icon-lane { animation:none; width:auto; }
+.icon-band-rows.is-still .icon-row { overflow-x:auto; padding-bottom:6px; }
+@media (prefers-reduced-motion: reduce) { .icon-lane { animation:none; } .icon-chip { transition:none; } }
+@media (max-width:600px) { .icon-band { padding-top:50px; } .icon-chip { font-size:13px; } .icon-chip img { width:34px; height:34px; } }

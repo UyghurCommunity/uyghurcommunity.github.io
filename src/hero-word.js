@@ -51,11 +51,12 @@ export function mountHeroWord(root, { interval = 2300 } = {}) {
     const frame = frames[index];
     word.replaceChildren(...partsToNodes(frame.parts));
     word.classList.remove('is-entering'); void word.offsetWidth; word.classList.add('is-entering');
-    note.textContent = language === 'en' ? frame.en : frame.ug;
+    const label = language === 'en' ? frame.en : frame.ug;
+    note.replaceChildren(...label.split('→').flatMap((piece, i) => [...(i ? [el('span', { className: 'ic ic-becomes', attrs: { 'aria-hidden': 'true' } })] : []), document.createTextNode(piece)]));
     note.lang = language;
   };
   const labels = () => {
-    toggle.textContent = playing ? '❚❚' : '▶';
+    toggle.replaceChildren(el('span', { className: `ic ic-${playing ? 'pause' : 'play'}`, attrs: { 'aria-hidden': 'true' } }));
     toggle.setAttribute('aria-label', LABELS[language][playing ? 'pause' : 'play']);
     toggle.setAttribute('aria-pressed', String(!playing));
     caption.textContent = LABELS[language].caption;
