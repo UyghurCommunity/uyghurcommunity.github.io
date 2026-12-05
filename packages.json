@@ -183,7 +183,7 @@
         "en": "Uyghur Text"
       },
       "summary": {
-        "ug": "ئۇيغۇرچە Unicode قورالى: يېزىق تەھلىلى، سۆز ئايرىش، ئىختىيارىي تازىلاش ۋە ئەرەب، لاتىن، كىرىل يېزىقلىرى ئارا ئالماشتۇرۇش.",
+        "ug": "ئۇيغۇرچە Unicode قورالى: يېزىق تەھلىلى، سۆز ئايرىش، ئىختىيارىي تازىلاش ۋە ئۇيغۇرچە (UEY)، لاتىن ۋە كىرىل يېزىقلىرى ئارا ئالماشتۇرۇش.",
         "en": "Dependency-free Unicode toolkit for Uyghur: script analysis, tokenization, opt-in cleanup and Arabic/Latin/Cyrillic transliteration."
       },
       "features": {
@@ -225,7 +225,7 @@
       },
       "features": {
         "ug": [
-          "ئەرەب، لاتىن، كىرىل يېزىقى ۋە ئىنگلىزچە ئىزاھاتتىن ئىزدەش",
+          "ئۇيغۇرچە (UEY)، لاتىن، كىرىل يېزىقى ۋە ئىنگلىزچە ئىزاھاتتىن ئىزدەش",
           "باش قىسمىدىن تەكلىپ، بۈگۈنكى سۆز، تاسادىپىي ماددا ۋە ستاتىستىكا",
           "تورسىز يەرلىك ماسلاشتۇرغۇچ ياكى HTTP API خېرىدارى"
         ],
@@ -328,7 +328,7 @@
       "id": "uyghur-keyboard",
       "package": "@uyghurcommunity/keyboard",
       "group": "interface",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "license": "MIT",
       "environment": "browser",
       "dependencies": 0,
@@ -337,24 +337,24 @@
         "en": "Uyghur Keyboard"
       },
       "summary": {
-        "ug": "باشقا بوغچىغا تايانمايدىغان، قولاي ئىشلىتىلىدىغان ئۇيغۇرچە ئېكران كۇنۇپكا تاختىسى ۋە Web Component.",
-        "en": "Dependency-free, accessible on-screen Uyghur keyboard and Web Component for Arabic, Latin and Cyrillic input."
+        "ug": "ئۆلچەملىك ئۇيغۇرچە ئورۇنلاشتۇرۇشتىكى ئېكران كۇنۇپكا تاختىسى ۋە Web Component: كۇنۇپكىلار كومپيۇتېرىڭىزدىكى ئۇيغۇرچە كۇنۇپكا تاختىسى بىلەن ئوخشاش ئورۇندا.",
+        "en": "An on-screen keyboard and Web Component on the standard Uyghur layout, so its keys sit where they do on a Uyghur computer keyboard."
       },
       "features": {
         "ug": [
-          "تۆت ئورۇنلاشتۇرۇش: `phonetic`، `uey-desktop`، `uly` (لاتىن)، `usy` (كىرىل)",
-          "`/element` ئارقىلىق `<uyghur-keyboard>` Web Component",
-          "ئىختىيارىي ئاپتوماتىك ھەمزە؛ فىزىكىلىق كۇنۇپكا ماسلاشتۇرۇش ئەسلىدە تاقاق"
+          "ئۆلچەملىك ئۇيغۇرچە ئورۇنلاشتۇرۇش ئەسلىدىن تاللانغان؛ `phonetic`، `uly` (لاتىن)، `usy` (كىرىل) مۇ بار",
+          "ھەر كۇنۇپكىدا `Shift` ھەرپى ۋە لاتىن ھەرپى كۆرۈنىدۇ؛ ھەقىقىي كۇنۇپكا بېسىلسا يورۇيدۇ",
+          "`/element` ئارقىلىق `<uyghur-keyboard>` Web Component؛ باشقا بوغچىغا تايانمايدۇ"
         ],
         "en": [
-          "Four layouts: `phonetic`, `uey-desktop`, `uly` (Latin), `usy` (Cyrillic)",
-          "`<uyghur-keyboard>` Web Component via the `/element` export",
-          "Optional auto-hamza; physical key mapping is off by default"
+          "The standard Uyghur layout by default; `phonetic`, `uly` (Latin) and `usy` (Cyrillic) too",
+          "Keys show their `Shift` letter and Latin key cap; real key presses light up",
+          "`<uyghur-keyboard>` Web Component via `/element`; no dependencies"
         ]
       },
       "example": {
         "language": "js",
-        "code": "import { createKeyboard } from '@uyghurcommunity/keyboard';\n\nconst input = document.querySelector('#message'); // a <textarea>\nconst keyboard = createKeyboard(input, { layout: 'uey-desktop', autoHamza: true });\n\nkeyboard.element.addEventListener('uyghur-input', ({ detail }) => {\n  console.log(detail.value);\n});\nkeyboard.insert('سالام');\n// On unmount: keyboard.destroy();"
+        "code": "import { createKeyboard } from '@uyghurcommunity/keyboard';\n\nconst input = document.querySelector('#message'); // a <textarea>\nconst keyboard = createKeyboard(input, { autoHamza: true }); // standard Uyghur layout\n\nkeyboard.element.addEventListener('uyghur-input', ({ detail }) => {\n  console.log(detail.value);\n});\nkeyboard.insert('سالام');\n// On unmount: keyboard.destroy();"
       },
       "output": "Console: سالام. Textarea value became \"سالام\", its dir was set to \"rtl\", and 50 key buttons rendered after the textarea. No page errors.",
       "verification": "executed-in-chromium",
