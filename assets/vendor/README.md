@@ -33,12 +33,14 @@ import change, record the new hashes here, and rerun `npm test`.
 `ui-icons/` holds the icon set from `@uyghurcommunity/ui@0.4.0`, copied unchanged from
 the npm tarball: the 111 outline icons (`*.svg`), the 63 colour cultural icons
 (`color/*.svg`), `icon-catalog.json` with their Uyghur and English names, and the
-package's `LICENSE` and `THIRD_PARTY_NOTICES.md`. The site uses them instead of
+package's `LICENSE` and `THIRD_PARTY_NOTICES.md`. Two lines of the notices were later
+edited to match Uyghur UI's own notices: the map is cited by its feature ID `CHN-1756` and
+the UNESCO link uses its short URL. The site uses them instead of
 emoji and arrow characters, and shows every colour icon in the icon band.
 
 | Files | Combined SHA-256 |
 | --- | --- |
-| 176 | `09f08c9d608dbcc8f355b96385996e72a1821802d06f6fb25e4aae547894524e` |
+| 176 | `d6cca093a10c2bf12396fd7defb8fa4dd6446a5861ff5b0277634e5f5a4ee699` |
 
 The combined hash is `sha256sum` over the sorted list of each file's
 `sha256sum` (`cd ui-icons && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum`).

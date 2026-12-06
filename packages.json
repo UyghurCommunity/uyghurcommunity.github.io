@@ -137,7 +137,7 @@
       "id": "uyghur-spell-lexicon-wiki",
       "package": "@uyghurcommunity/spell-lexicon-wiki",
       "group": "language",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "CC-BY-SA-4.0",
       "environment": "both",
       "dependencies": 0,
@@ -146,8 +146,8 @@
         "en": "Uyghur Spell · Wikipedia word list"
       },
       "summary": {
-        "ug": "ئۇيغۇرچە ۋىكىپېدىيەدىن ئېلىنغان 59,851 سۆزنىڭ ئۇچراش قېتىم سانى ۋە بۇ تىزىملىكنى `@uyghurcommunity/spell` دا ئوقۇش قورالى.",
-        "en": "A 59,851-word frequency list from Uyghur Wikipedia, with a loader for @uyghurcommunity/spell."
+        "ug": "ئۇيغۇرچە ۋىكىپېدىيەدىن ئېلىنغان 59,842 سۆزنىڭ ئۇچراش قېتىم سانى ۋە بۇ تىزىملىكنى `@uyghurcommunity/spell` دا ئوقۇش قورالى.",
+        "en": "A 59,842-word frequency list from Uyghur Wikipedia, with a loader for @uyghurcommunity/spell."
       },
       "features": {
         "ug": [
@@ -165,7 +165,7 @@
         "language": "js",
         "code": "import { loadWikiWordList } from '@uyghurcommunity/spell-lexicon-wiki';\n\nconst { words, frequencies } = await loadWikiWordList();\nconsole.log(words.length);\nconsole.log(words.slice(0, 5).join(' '));\nconsole.log(frequencies.get('ئۇيغۇر'));"
       },
-      "output": "59851\nۋە بىر بىلەن بۇ بولۇپ\n12010",
+      "output": "59842\nۋە بىر بىلەن بۇ بولۇپ\n12010",
       "verification": "executed",
       "source": "https://github.com/UyghurCommunity/uyghur-spell/tree/main/packages/lexicon-wiki",
       "docs": "https://github.com/UyghurCommunity/uyghur-spell/tree/main/packages/lexicon-wiki#readme"
