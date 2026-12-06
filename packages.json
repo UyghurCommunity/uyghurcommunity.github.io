@@ -268,7 +268,7 @@
         ],
         "en": [
           "110 outline icons; 63 cultural icons also have color variants",
-          "Native controllers: `dialog`, tabs, form validation, toasts",
+          "Native controllers: dialog, tabs, form validation, toasts",
           "Theme presets: doppa, atlas, desert, ceramic with CSS export"
         ]
       },
@@ -365,7 +365,7 @@
       "id": "uyghur-starters",
       "package": "@uyghurcommunity/create",
       "group": "tools",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "license": "MIT",
       "environment": "cli",
       "dependencies": 0,
@@ -422,7 +422,7 @@
           "`ug-eval` CLI: `validate`، `tasks`، `sample` ۋە `score` بۇيرۇقلىرى"
         ],
         "en": [
-          "40 draft `tasks`: 32 auto-scored, 8 left for human review",
+          "40 draft tasks: 32 auto-scored, 8 left for human review",
           "Scores `JSONL` offline; JSON and Markdown reports",
           "`ug-eval` CLI: `validate`, `tasks`, `sample` and `score` commands"
         ]
