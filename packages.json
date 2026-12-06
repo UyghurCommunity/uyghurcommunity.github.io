@@ -328,7 +328,7 @@
       "id": "uyghur-keyboard",
       "package": "@uyghurcommunity/keyboard",
       "group": "interface",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "license": "MIT",
       "environment": "browser",
       "dependencies": 0,
@@ -360,6 +360,43 @@
       "verification": "executed-in-chromium",
       "source": "https://github.com/UyghurCommunity/uyghur-keyboard",
       "docs": "https://github.com/UyghurCommunity/uyghur-keyboard#readme"
+    },
+    {
+      "id": "uyghur-fonts",
+      "package": "@uyghurcommunity/uyghur-fonts",
+      "group": "interface",
+      "version": "0.2.0",
+      "license": "MIT AND OFL-1.1",
+      "environment": "both",
+      "dependencies": 0,
+      "title": {
+        "ug": "ئۇيغۇرچە خەت نۇسخىلىرى",
+        "en": "Uyghur Fonts"
+      },
+      "summary": {
+        "ug": "ALKATIP Basma ۋە ئوچۇق ئىجازەتلىك ئۈچ خەت نۇسخىسىنى بىرلا CSS ئارقىلىق ئۇيغۇرچە تور بەتلەرگە قوشىدۇ. خەت نۇسخىسىنىڭ ئۇيغۇرچىغا ماس كېلىدىغان-كەلمەيدىغانلىقىنى تەكشۈرىدىغان قورالىمۇ بار.",
+        "en": "ALKATIP Basma plus three open-license fonts for Uyghur web pages with one CSS import, and a checker that tells you whether any font can set Uyghur."
+      },
+      "features": {
+        "ug": [
+          "`uyghur.css`: `lang=\"ug\"` بەلگىلەنگەن ئېلېمېنتلارغا خەت نۇسخىسى، CSS ئۆزگەرگۈچىلىرى ۋە ئوچۇق ئىجازەتلىك زاپاس خەت نۇسخىسى",
+          "Tailwind CSS (v3، v4) ۋە Next.js تەڭشەكلىرى؛ Noto Naskh Arabic، Noto Sans Arabic ۋە Scheherazade New بوغچا ئىچىدە",
+          "`uyghur-font-check`: خەت نۇسخىسىدىكى 33 ھەرپ، ئۇلىنىش شەكىللىرى ۋە لا نى تەكشۈرىدۇ"
+        ],
+        "en": [
+          "`uyghur.css`: fonts for elements marked `lang=\"ug\"`, CSS variables and an open-license fallback",
+          "Tailwind CSS (v3, v4) and Next.js setups; Noto Naskh Arabic, Noto Sans Arabic and Scheherazade New bundled",
+          "`uyghur-font-check`: checks a font for the 33 letters, their joined forms and لا"
+        ]
+      },
+      "example": {
+        "language": "js",
+        "code": "import { readFile } from 'node:fs/promises';\nimport { checkFont, nodeDecoders } from '@uyghurcommunity/uyghur-fonts/check';\n\nconst file = 'node_modules/@uyghurcommunity/uyghur-fonts/fonts/noto-naskh-arabic-uyghur-400.woff2';\nconst report = await checkFont(await readFile(file), { decoders: await nodeDecoders() });\n\nconsole.log(report.family, report.verdict);\nconsole.log(report.letters.filter((l) => l.joins).length, 'of', report.letters.length, 'letters join');\nconsole.log(report.joining.lamAlef);"
+      },
+      "output": "Noto Naskh Arabic ready\n33 of 33 letters join\ntrue",
+      "verification": "executed",
+      "source": "https://github.com/UyghurCommunity/uyghur-fonts",
+      "docs": "https://uyghurcommunity.github.io/uyghur-fonts/"
     },
     {
       "id": "uyghur-starters",

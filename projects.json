@@ -135,6 +135,37 @@
       "releases": "https://github.com/UyghurCommunity/uyghur-keyboard/releases"
     },
     {
+      "id": "uyghur-fonts",
+      "title": {
+        "ug": "ئۇيغۇرچە خەت نۇسخىلىرى",
+        "en": "Uyghur Fonts"
+      },
+      "description": {
+        "ug": "ALKATIP Basma ۋە ئوچۇق ئىجازەتلىك ئۈچ خەت نۇسخىسى، ئۇلارنى سېلىشتۇرۇش بېتى ۋە خەت نۇسخىسىنى ئۇيغۇرچىغا تەكشۈرىدىغان قورال.",
+        "en": "ALKATIP Basma plus three open-license fonts for Uyghur, a comparison specimen, and a checker for any font."
+      },
+      "category": "frontend",
+      "type": {
+        "ug": "CSS + قورال",
+        "en": "CSS + tool"
+      },
+      "status": {
+        "ug": "v0.2",
+        "en": "v0.2"
+      },
+      "package": "@uyghurcommunity/uyghur-fonts",
+      "tags": [
+        "fonts",
+        "CSS",
+        "RTL",
+        "npm"
+      ],
+      "source": "https://github.com/UyghurCommunity/uyghur-fonts",
+      "demo": "https://uyghurcommunity.github.io/uyghur-fonts/",
+      "docs": "https://github.com/UyghurCommunity/uyghur-fonts#readme",
+      "releases": "https://github.com/UyghurCommunity/uyghur-fonts/releases"
+    },
+    {
       "id": "lughet-api",
       "title": {
         "ug": "لۇغەت API",

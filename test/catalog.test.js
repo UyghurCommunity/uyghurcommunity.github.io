@@ -4,11 +4,11 @@ import { readFile } from 'node:fs/promises';
 import { buildInstallCommand, buildSearchURL, filterProjects, installablePackages, isWebURL, validateCatalog } from '../src/catalog.js';
 const catalog = JSON.parse(await readFile(new URL('../projects.json', import.meta.url), 'utf8'));
 
-test('catalog describes thirteen projects and twelve package artifacts without claiming npm publication', () => {
+test('catalog describes fourteen projects and thirteen package artifacts without claiming npm publication', () => {
   assert.deepEqual(validateCatalog(catalog), { valid: true, errors: [] });
-  assert.deepEqual(catalog.projects.map((project) => project.id), ['doppa', 'doppa-kit', 'uyghur-keyboard', 'lughet-api', 'uyghur-rtl-lab', 'uyghur-ai-eval', 'uyghur-ui', 'doppa-studio', 'uyghur-text', 'uyghur-starters', 'uyghur-spell', 'uyghur-grammar', 'uyghur-intl']);
-  assert.equal(catalog.projects.filter((project) => project.package).length, 10);
-  assert.equal(installablePackages(catalog).length, 12);
+  assert.deepEqual(catalog.projects.map((project) => project.id), ['doppa', 'doppa-kit', 'uyghur-keyboard', 'uyghur-fonts', 'lughet-api', 'uyghur-rtl-lab', 'uyghur-ai-eval', 'uyghur-ui', 'doppa-studio', 'uyghur-text', 'uyghur-starters', 'uyghur-spell', 'uyghur-grammar', 'uyghur-intl']);
+  assert.equal(catalog.projects.filter((project) => project.package).length, 11);
+  assert.equal(installablePackages(catalog).length, 13);
   assert.equal(catalog.registryStatus, 'published');
   for (const project of catalog.projects) {
     assert.equal(new URL(project.source).pathname, `/UyghurCommunity/${project.id}`);
@@ -38,7 +38,7 @@ test('search terms and category are combined without changing the source catalog
   assert.equal(result.length, 2);
   assert.equal(filterProjects(catalog.projects, { category: 'input', query: 'doppa' }).length, 0);
   assert.equal(filterProjects(catalog.projects, { query: 'AI CLI' })[0].id, 'uyghur-ai-eval');
-  assert.equal(catalog.projects.length, 13);
+  assert.equal(catalog.projects.length, 14);
 });
 
 test('UI interactions and Lab are discoverable in both languages with docs and the 0.4.0 release', () => {
@@ -53,8 +53,8 @@ test('UI interactions and Lab are discoverable in both languages with docs and t
   }
   assert.deepEqual(ui.status, { ug: 'v0.4.0', en: 'v0.4.0' });
   assert.equal(buildInstallCommand(ui), 'npm install https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-0.4.0.tgz');
-  assert.equal(catalog.projects.length, 13);
-  assert.equal(catalog.projects.filter((project) => project.package).length, 10);
+  assert.equal(catalog.projects.length, 14);
+  assert.equal(catalog.projects.filter((project) => project.package).length, 11);
 });
 
 test('additional React artifact uses the UI repository and is separate from the project cards', () => {
@@ -63,8 +63,8 @@ test('additional React artifact uses the UI repository and is separate from the 
   assert.equal(react.repository, 'uyghur-ui'); assert.equal(react.package, '@uyghurcommunity/ui-react');
   assert.equal(buildInstallCommand(react), 'npm install https://github.com/UyghurCommunity/uyghur-ui/releases/download/v0.4.0/uyghurcommunity-ui-react-0.4.0.tgz');
   assert.equal(catalog.projects.some((entry) => entry.id === react.id), false);
-  packages.pop(); assert.equal(installablePackages(catalog).length, 12); assert.equal(JSON.stringify(catalog), before);
-  const legacy = { ...catalog }; delete legacy.additionalPackages; assert.equal(installablePackages(legacy).length, 10); assert.equal(validateCatalog(legacy).valid, true);
+  packages.pop(); assert.equal(installablePackages(catalog).length, 13); assert.equal(JSON.stringify(catalog), before);
+  const legacy = { ...catalog }; delete legacy.additionalPackages; assert.equal(installablePackages(legacy).length, 11); assert.equal(validateCatalog(legacy).valid, true);
   for (const query of ['writing', 'React', '@uyghurcommunity/ui-react', 'theme builder', 'registry', '2 application blocks', '22 guides', 'يېزىش', 'رەڭ قۇرغۇچ']) assert.ok(filterProjects(catalog.projects, { query }).some((entry) => entry.id === 'uyghur-ui'), query);
 });
 

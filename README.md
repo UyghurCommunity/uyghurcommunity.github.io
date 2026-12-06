@@ -20,7 +20,7 @@ A buildless, dependency-free catalog connecting ten public projects: Doppa, Dopp
 
 - **Hero:** a live word gains one suffix at a time (كىتاب → كىتابلار → كىتابلىرىمىز → كىتابلىرىمىزغا). `@uyghurcommunity/grammar` computes each step in the browser. A pause button stops it, and it stays still under reduced motion.
 - **Uyghur icons:** a band shows all 63 colour cultural icons from `@uyghurcommunity/ui` (doppa, dutar, atlas, nan, pomegranate…), labelled in the page language and linked to the Uyghur UI gallery. The whole site uses these icons instead of emoji or arrow characters: outline icons are CSS masks (`assets/icons.css`) that take the text colour, and each project card has its own icon. A test fails if an emoji or arrow character comes back.
-- **01 / npm:** all 12 packages, filterable by area. Each detail panel shows version, environment, dependencies, license, what the package does, a copyable install command, a highlighted example and that example's real output, plus npm, source and docs links. Every package has a shareable link, for example `#pkg-grammar`.
+- **01 / npm:** all 13 packages, filterable by area. Each detail panel shows version, environment, dependencies, license, what the package does, a copyable install command, a highlighted example and that example's real output, plus npm, source and docs links. Every package has a shareable link, for example `#pkg-grammar`.
 - **02 / Playground:** type a Uyghur noun to see its full table of forms (8 cases × 5 number/possessor columns), or edit an ICU message and watch `@uyghurcommunity/intl` format it. Everything runs locally; nothing is sent to a server.
 - **03 / Projects, 04 / Dictionary API, 05 / Contribute:** as before.
 

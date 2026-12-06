@@ -19,7 +19,7 @@ test('packages.json is valid and covers exactly the packages in projects.json', 
   assert.deepEqual(validatePackages(data), []);
   const listed = installablePackages(catalog).map((p) => p.package).sort();
   assert.deepEqual(data.packages.map((p) => p.package).sort(), listed);
-  assert.equal(data.packages.length, 12);
+  assert.equal(data.packages.length, 13);
   for (const p of data.packages) {
     assert.ok(installCommand(p).includes(p.package), p.id);
     assert.equal(npmURL(p), `https://www.npmjs.com/package/${p.package}`);
