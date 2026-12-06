@@ -202,7 +202,7 @@
     {
       "id": "uyghur-ai-eval",
       "title": {
-        "ug": "ئۇيغۇرچە AI باھالاش",
+        "ug": "ئۇيغۇرچە سۈنئىي ئەقىل جاۋابلىرىنى باھالاش",
         "en": "Uyghur AI Eval"
       },
       "description": {
@@ -393,7 +393,7 @@
     {
       "id": "uyghur-starters",
       "title": {
-        "ug": "ئۇيغۇرچە باشلاش قېلىپلىرى",
+        "ug": "ئۇيغۇرچە تور بېكەت باشلاش قېلىپلىرى",
         "en": "Uyghur Starters"
       },
       "description": {
@@ -496,7 +496,7 @@
     {
       "id": "uyghur-intl",
       "title": {
-        "ug": "ئۇيغۇرچە تىل يەرلىكلەشتۈرۈش",
+        "ug": "ئۇيغۇرچىغا ماسلاشتۇرۇش قوراللىرى",
         "en": "Uyghur Intl"
       },
       "description": {
