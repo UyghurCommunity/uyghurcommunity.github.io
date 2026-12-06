@@ -69,7 +69,7 @@ Its [Interactions gallery](https://uyghurcommunity.github.io/uyghur-ui/interacti
 - Contribution links to real project issue trackers and the [Lughet entry proposal tool](https://uyghurcommunity.github.io/lughet-api/docs/contribute.html).
 - Keyboard focus indicators, semantic controls, skip link, reduced-motion support, and polite status messages.
 
-Uyghur text uses **ALKATIP Basma**, loaded through external WOFF2/WOFF/TTF font URLs from `db.onlinewebfonts.com`, with Tahoma/Arial fallbacks. English text keeps system typography and code remains monospace. The `.alkatip-basma` helper applies RTL direction, embedded bidi handling, and a 2.2 line height. No font binaries are redistributed. Language and appearance preferences are the only data written to local storage. Project search is local. Dictionary queries are sent to the configured public API only when the visitor presses Search. There are no analytics or third-party scripts.
+Uyghur text uses **ALKATIP Basma** Regular and Bold through the shared [Uyghur Fonts](https://uyghurcommunity.github.io/uyghur-fonts/) stylesheets, which use an installed copy or the files at `db.onlinewebfonts.com`. The open-license Noto Naskh Arabic from the same project is the next fallback, before system fonts. English text keeps system typography and code remains monospace. The `.alkatip-basma` helper applies RTL direction, embedded bidi handling, and a 2.2 line height. No font binaries are redistributed. Language and appearance preferences are the only data written to local storage. Project search is local. Dictionary queries are sent to the configured public API only when the visitor presses Search. There are no analytics or third-party scripts.
 
 ## Verify
 
