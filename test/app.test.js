@@ -79,9 +79,9 @@ async function harness({ failCatalog = false, api, preferences = {} } = {}) {
 
 test('application loads thirteen cards and counts twelve npm packages', async () => {
   const app = await harness();
-  assert.equal(app.nodes.get('project-grid').children.length, 13);
-  assert.equal(app.nodes.get('project-count').textContent, '13');
-  assert.equal(app.nodes.get('package-count').textContent, '12');
+  assert.equal(app.nodes.get('project-grid').children.length, 14);
+  assert.equal(app.nodes.get('project-count').textContent, '14');
+  assert.equal(app.nodes.get('package-count').textContent, '13');
 });
 
 test('category and text search combine, then clear restores all cards', async () => {
@@ -94,7 +94,7 @@ test('category and text search combine, then clear restores all cards', async ()
   assert.equal(app.nodes.get('project-grid').children.length, 0);
   assert.equal(app.nodes.get('empty-results').hidden, false);
   await app.nodes.get('clear-filters').emit('click');
-  assert.equal(app.nodes.get('project-grid').children.length, 13);
+  assert.equal(app.nodes.get('project-grid').children.length, 14);
   assert.equal(app.nodes.get('project-search').focused, true);
 });
 
@@ -196,8 +196,8 @@ test('new projects are searchable by package name', async () => {
   await app.nodes.get('language-toggle').emit('click');
   assert.match(app.nodes.get('project-grid').textContent, /Uyghur Starters/);
   await app.nodes.get('clear-filters').emit('click');
-  assert.equal(app.nodes.get('project-grid').children.length, 13);
-  assert.equal(app.nodes.get('package-count').textContent, '12');
+  assert.equal(app.nodes.get('project-grid').children.length, 14);
+  assert.equal(app.nodes.get('package-count').textContent, '13');
 });
 
 test('cultural and map searches expose UI 0.4.0 and its current release in both languages', async () => {
@@ -217,8 +217,8 @@ test('cultural and map searches expose UI 0.4.0 and its current release in both 
   await app.nodes.get('project-search').emit('input');
   assert.equal(app.nodes.get('project-grid').children.length, 1);
   assert.match(app.nodes.get('project-grid').textContent, /Uyghur UI/);
-  assert.equal(app.nodes.get('project-count').textContent, '13');
-  assert.equal(app.nodes.get('package-count').textContent, '12');
+  assert.equal(app.nodes.get('project-count').textContent, '14');
+  assert.equal(app.nodes.get('package-count').textContent, '13');
 });
 
 test('interaction searches expose six website demos, their live gallery, and docs in both interface languages', async () => {
@@ -240,8 +240,8 @@ test('interaction searches expose six website demos, their live gallery, and doc
   await app.nodes.get('language-toggle').emit('click');
   assert.match(app.nodes.get('project-grid').textContent, /6 original interaction demos with native controls/);
   assert.match(app.nodes.get('project-grid').textContent, /6 standalone HTML downloads/); assertLinks();
-  assert.equal(app.nodes.get('project-count').textContent, '13');
-  assert.equal(app.nodes.get('package-count').textContent, '12');
+  assert.equal(app.nodes.get('project-count').textContent, '14');
+  assert.equal(app.nodes.get('package-count').textContent, '13');
 });
 
 test('the React adapter is a package without an extra project card', async () => {
@@ -249,7 +249,7 @@ test('the React adapter is a package without an extra project card', async () =>
   await app.nodes.get('language-toggle').emit('click');
   app.nodes.get('project-search').value = '@uyghurcommunity/ui-react'; await app.nodes.get('project-search').emit('input');
   assert.equal(app.nodes.get('project-grid').children.length, 1); assert.match(app.nodes.get('project-grid').textContent, /4 cultural themes/); assert.match(app.nodes.get('project-grid').textContent, /22 Uyghur\/English guides/);
-  assert.equal(app.nodes.get('project-count').textContent, '13'); assert.equal(app.nodes.get('package-count').textContent, '12');
+  assert.equal(app.nodes.get('project-count').textContent, '14'); assert.equal(app.nodes.get('package-count').textContent, '13');
 });
 test('libraries without a demo page link their title to the docs and show no Demo link', async () => {
   const app = await harness();
