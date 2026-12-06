@@ -22,8 +22,8 @@ export const PARADIGM_ROWS = Object.freeze([
   { id: 'dative', ug: 'يۆنىلىش كېلىش', en: 'Dative' },
   { id: 'locative', ug: 'ئورۇن-ۋاقىت كېلىش', en: 'Locative' },
   { id: 'ablative', ug: 'چىقىش كېلىش', en: 'Ablative' },
-  { id: 'similitude', ug: 'ئوخشاتما ‑دەك', en: 'Similitude ‑دەك' },
-  { id: 'equative', ug: '‑چە', en: 'Equative ‑چە' },
+  { id: 'similitude', ug: 'ئوخشاتما كېلىش (‑دەك، ‑تەك)', en: 'Similitude ‑دەك/‑تەك' },
+  { id: 'equative', ug: '‑چە قوشۇمچىسى', en: 'Suffix ‑چە' },
 ]);
 
 /** The full table for a noun: rows of cases × columns of number/possessor. */
@@ -83,7 +83,7 @@ export function coerceValues(args, raw) {
 
 const TEXT = {
   ug: {
-    grammarTab: 'سۆز شەكىللىرى', intlTab: 'ئۇچۇر قېلىپى', nounLabel: 'بىر ئىسىم يېزىڭ', harmony: 'ماسلىشىش', back: 'ئارقا سوزۇق', front: 'ئالدى سوزۇق',
+    grammarTab: 'ئىسىم شەكىللىرى', intlTab: 'ئۇچۇر قېلىپى', nounLabel: 'بىر ئىسىم يېزىڭ', harmony: 'سوزۇق تاۋۇشلارنىڭ ماسلىشىشى', back: 'تىل ئارقا', front: 'تىل ئالدى',
     certain: 'ئېنىق', guessed: 'پەرەز — تۆۋەندىن تاللاڭ', auto: 'ئاپتوماتىك', caseHeader: 'كېلىش', notes: 'ئېنىق بولمىغان تاللاشلار',
     emptyNoun: 'بىر ئۇيغۇرچە ئىسىم يېزىڭ.', scriptNoun: 'پەقەت ئۇيغۇرچە ھەرپلەر بىلەن بىر سۆز يېزىڭ.', tableCaption: (w) => `«${w}» نىڭ شەكىللىرى`,
     template: 'ئۇچۇر قېلىپى (ICU)', values: 'قىممەتلەر', output: 'نەتىجە', presets: 'مىساللار', listHint: 'پەش بىلەن ئايرىڭ', noArgs: 'بۇ قېلىپتا قىممەت يوق.',

@@ -12,15 +12,15 @@ export const heroSequences = Object.freeze([
     [{ plural: true, possessor: '1pl', case: 'dative' }, 'يۆنىلىش كېلىش', 'to our books'],
   ], en: 'book' },
   { stem: 'مەكتەپ', steps: [
-    [{ possessor: '3' }, 'ئۇنىڭ · ە → ى', 'its school'],
+    [{ possessor: '3' }, 'ئۇنىڭ', 'its school'],
     [{ possessor: '3', case: 'locative' }, 'ئورۇن-ۋاقىت كېلىش', 'at its school'],
   ], en: 'school' },
   { stem: 'بالا', steps: [
-    [{ plural: true }, 'كۆپلۈك · ا → ى', 'children'],
+    [{ plural: true }, 'كۆپلۈك', 'children'],
     [{ plural: true, case: 'dative' }, 'يۆنىلىش كېلىش', 'to the children'],
   ], en: 'child' },
   { stem: 'ئۆي', steps: [
-    [{ possessor: '1sg' }, 'مېنىڭ · ى → ۈ', 'my house'],
+    [{ possessor: '1sg' }, 'مېنىڭ', 'my house'],
     [{ possessor: '1sg', case: 'ablative' }, 'چىقىش كېلىش', 'from my house'],
   ], en: 'house' },
 ]);
@@ -28,7 +28,7 @@ export const heroSequences = Object.freeze([
 /** Every frame of the animation, in order: the bare stem, then each step. */
 export function heroFrames() {
   return heroSequences.flatMap(({ stem, steps, en }) => [
-    { parts: [stem], ug: 'ئاساس', en },
+    { parts: [stem], ug: 'ئاساسىي شەكىل', en },
     ...steps.map(([options, ug, gloss]) => ({ parts: inflectNoun(stem, options).parts, ug, en: gloss })),
   ]);
 }
